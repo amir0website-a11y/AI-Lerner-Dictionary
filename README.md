@@ -40,3 +40,9 @@ This repository currently contains project specifications, requirements, and arc
 ## Current implementation boundary
 
 No language, framework, database, model provider, or hosting platform has been selected as the production stack. Those decisions must follow explicit requirements, feasibility checks, and reproducible comparisons rather than assumptions.
+
+
+## Technology decisions
+
+- [Technology selection criteria and decision framework](docs/decisions/TECHNOLOGY_SELECTION_FRAMEWORK.md)
+- [Machine-readable technology selection rubric](docs/decisions/technology-selection-rubric.json)
