@@ -169,9 +169,10 @@ The following baseline decisions are adopted for planning and may be superseded 
 | 003 | AI-first system architecture and technical boundaries | COMPLETE | Architecture specification and machine-readable contract; 25 requirement links and final read-back checks passed |
 | 004 | Repository baseline audit and development-foundation inventory | COMPLETE | Recursive tree, branch/repo metadata, README, missing runtime/tooling inventory, JSON baseline, and read-back verified |
 | 005 | Technology selection criteria and decision framework | COMPLETE | Weighted 100-point rubric, mandatory gates, nine decision areas, AI-specific evidence protocol, JSON validation, and GitHub read-back verified |
+| 006 | Logical lexical data model and storage design | COMPLETE | Vendor-neutral model with 18 entities, sense-level content, provenance/licensing, import lifecycle, typed relations, invariants, JSON validation, and GitHub read-back verified |
 
-**Verified completed stages:** 5 / 1,000  
-**Current stage:** 006 (NOT STARTED)
+**Verified completed stages:** 6 / 1,000  
+**Current stage:** 007 (NOT STARTED)
 
 ## 13. Stage 001 acceptance checklist
 
@@ -273,3 +274,27 @@ Stage 001 is **COMPLETE**: the file was committed to `main`, fetched back from G
 **Rubric verification commit:** `0313a33fe44b5fdc4a74004915e859e54543bcd0`
 
 **Scope limitation:** No technologies, models, databases, or providers were benchmarked or selected in this stage. The next stage must gather evidence for a bounded technology decision.
+
+
+## 18. Stage 006 acceptance record
+
+- [x] Define a vendor-neutral logical lexical data model.
+- [x] Separate lexical entries, senses, expressions, and expression senses.
+- [x] Model sense-specific definitions, translations, examples, pronunciation, labels, and relations.
+- [x] Model source, dataset release, license, provenance, import batch, and editorial revisions.
+- [x] Define identity, cardinality, language, provenance, versioning, and referential invariants.
+- [x] Define staging, quarantine, validation, and publication lifecycle.
+- [x] Separate canonical lexical facts from derived search data, model inference, learner state, and evaluation truth.
+- [x] Include a conceptual ER diagram and an illustrative non-production record.
+- [x] Map the design to the relevant requirements.
+- [x] Create and validate a machine-readable contract with 18 entities and resolvable declared foreign-key targets.
+- [x] Commit artifacts and README links; fetch them back and verify.
+- [x] Update this ledger only after all artifact checks passed.
+
+**Stage 006 result:** COMPLETE — logical data model and machine-readable contract structurally verified.  
+**Logical model:** `docs/data/LOGICAL_LEXICAL_DATA_MODEL.md`  
+**Machine-readable contract:** `docs/data/lexical-data-model.json`  
+**Logical model verification commit:** `53fcab46a7d314bb6ea7d04b760706c4089980ad`  
+**Contract verification commit:** `7495ed215d043ba7508f76d84adfe07417e7c193`
+
+**Scope limitation:** This is a logical design, not a deployed database schema. No DBMS was selected, no migrations were executed, no production records were imported, and no query performance benchmark was run.
