@@ -1,0 +1,183 @@
+# AI Learner Dictionary — Project Charter
+
+**Project:** AI Learner Dictionary  
+**Repository:** `amir0website-a11y/AI-Lerner-Dictionary`  
+**Default branch:** `main`  
+**Document status:** Baseline charter — Stage 001 in progress until verified in GitHub  
+**Last updated:** 2026-11-28
+
+## 1. Product vision
+
+Build a trustworthy AI-powered English-learning dictionary that helps learners understand words and expressions in context, learn their meanings, and steadily improve their English. It should combine a curated lexical knowledge base with language-understanding models and an adaptive learner experience.
+
+The product must prefer correctness, transparent uncertainty, and useful teaching over confident-sounding but unsupported answers.
+
+## 2. Intended users and learning range
+
+- Primary users: people learning English as an additional language.
+- Learning range: CEFR A1 through C2, with the ability to adapt explanations and exercises to a learner's demonstrated level.
+- Explanations may be presented in English, Persian, or both, according to the selected learning language and task.
+- The product must not assume that every learner has the same first language, proficiency, goals, or learning pace.
+
+## 3. Product scope
+
+The long-term product may include the following capabilities. Listing a capability here defines direction, not a claim that it has already been implemented.
+
+### 3.1 Lexical dictionary
+- Search exact words, inflected forms, common spelling variants, and supported partial queries.
+- Separate a word's distinct senses instead of merging unrelated meanings.
+- For each supported sense, provide part of speech, a learner-appropriate English definition, translation equivalents where available, natural examples, and usage notes.
+- Support pronunciation data (including IPA and accent labels) when backed by a reliable source.
+- Add synonyms, antonyms, collocations, word families, phrasal verbs, and idioms when relevant and verified.
+- Distinguish sourced facts from generated examples, explanations, and model inferences.
+
+### 3.2 Context understanding
+- Interpret words and expressions within sentences and longer passages.
+- Rank plausible senses using contextual evidence.
+- Recognize supported multiword expressions, phrasal verbs, idioms, and grammatical forms.
+- Explain why a particular interpretation fits the supplied context.
+- Ask for clarification or abstain when the evidence is insufficient.
+
+### 3.3 Teaching and practice
+- Explain vocabulary and grammar at an appropriate CEFR level.
+- Generate practice activities with answer explanations.
+- Detect recurring learner difficulties from validated interaction data.
+- Support review scheduling and progress tracking.
+- Adapt practice difficulty without presenting uncertain inferences as established learner facts.
+
+### 3.4 Evaluation and improvement
+- Maintain a versioned evaluation set with expected answers and grading criteria.
+- Measure lexical accuracy, sense selection, contextual interpretation, explanation quality, calibration, and learner-task performance.
+- Run regression tests before releases and after material data or model changes.
+- Record failures and corrections in a traceable way.
+
+## 4. Explicit non-goals and boundaries
+
+- This project is not intended to be a general-purpose chatbot unrelated to English learning.
+- It must not claim that a model has permanently learned from a conversation or changed its neural weights unless a separately documented and verified training process did so.
+- Learner feedback may update a learner profile or a reviewed data record; model fine-tuning is a separate, versioned, evaluated operation.
+- It must not fabricate dictionary citations, pronunciations, etymologies, translations, or examples and label them as authoritative.
+- It must not reproduce copyrighted dictionary content or datasets without a compatible license or permission.
+- It must not collect personal data that is unnecessary for the learning purpose.
+
+## 5. Core quality principles
+
+1. **Accuracy before fluency:** a concise correct answer is better than a fluent unsupported answer.
+2. **Sense separation:** meanings, grammatical roles, and usage contexts must remain distinguishable.
+3. **Evidence and provenance:** externally sourced lexical facts must retain source and license metadata.
+4. **Calibrated uncertainty:** the system must communicate ambiguity and abstain when appropriate.
+5. **Learner-centred explanations:** language, detail, and difficulty should fit the task and learner level.
+6. **Reproducibility:** datasets, prompts, models, evaluations, and releases should be versioned where practical.
+7. **Privacy and security:** minimize collection, protect stored learner data, and document retention and deletion behavior.
+8. **Accessibility:** provide readable layouts, keyboard-accessible interactions, and clear language.
+9. **Maintainability:** prefer modular components, documented interfaces, and automated tests.
+10. **Honest status reporting:** never describe a planned, drafted, or untested feature as completed.
+
+## 6. Provisional architecture
+
+The architecture is intentionally provisional until the existing codebase and requirements are assessed in later stages.
+
+- **Presentation layer:** responsive dictionary and learning interface.
+- **Application/API layer:** search, learner actions, exercise delivery, and progress operations.
+- **Lexical data layer:** normalized entries, senses, forms, pronunciation, examples, relations, provenance, and license metadata.
+- **Language intelligence layer:** contextual sense ranking, explanation, expression recognition, and controlled generation.
+- **Learner model:** proficiency estimates, goals, activity history, and review state, with uncertainty and user controls.
+- **Evaluation layer:** gold datasets, automated checks, regression reports, and human review workflows.
+- **Operations layer:** observability, security controls, backups, and release management.
+
+No specific database, framework, model provider, or hosting platform is mandated by this charter. Such decisions require evidence and documented trade-offs.
+
+## 7. Data governance and copyright
+
+Every external dataset or lexical source must be reviewed before use. Track at least:
+- source name and version;
+- source URL or stable identifier;
+- license and permitted uses;
+- retrieval or acquisition date;
+- transformations applied;
+- attribution requirements;
+- fields or records derived from that source.
+
+Do not bulk-copy proprietary dictionary definitions, examples, or pronunciation recordings without permission. Prefer openly licensed, public-domain, or independently authored material whose terms have been checked. Generated content must be labeled and evaluated appropriately.
+
+## 8. Evaluation policy
+
+A feature is not considered reliable merely because it works on a few hand-picked examples. Evaluation should include:
+- representative ordinary cases;
+- ambiguous words and multiple senses;
+- inflected and misspelled inputs;
+- idioms and phrasal verbs;
+- varied sentence contexts;
+- learner levels and language backgrounds;
+- unsupported or insufficient-context cases;
+- adversarial and regression cases.
+
+Metrics and release thresholds must be defined from a documented baseline in the requirements and evaluation stages. Do not invent performance percentages before measurement.
+
+## 9. Delivery protocol: one stage at a time
+
+The project is organized into 1,000 numbered stages to make progress auditable. This is a planning framework, not a claim that 1,000 stages have already been implemented or that every stage has equal size.
+
+For each stage:
+1. Inspect the current repository state and relevant existing implementation.
+2. State the stage objective, scope, dependencies, and acceptance criteria.
+3. Implement only the current stage.
+4. Run relevant tests and inspect their actual results.
+5. Fix failures and rerun affected tests.
+6. Update documentation and the stage ledger.
+7. Commit changes to the intended branch.
+8. Fetch the committed files again and verify their contents and commit state.
+9. Mark the stage complete only when all acceptance criteria pass.
+
+If a test, permission, or verification step fails, keep the stage open and report the blocker. Do not silently skip it or advance to a dependent stage.
+
+## 10. High-level roadmap (1,000 stages)
+
+| Stage range | Workstream |
+|---|---|
+| 001–050 | Project foundation, charter, repository audit, requirements, and delivery standards |
+| 051–150 | Lexical data model, source evaluation, licensing, normalization, and ingestion |
+| 151–250 | Dictionary search, entries, senses, forms, pronunciation, and lexical relations |
+| 251–350 | Context processing, word-sense disambiguation, idioms, and phrasal verbs |
+| 351–450 | Language intelligence, retrieval, model integration, and grounded generation |
+| 451–550 | Explanations, unknown-word handling, uncertainty, and evidence presentation |
+| 551–650 | Teaching workflows, CEFR adaptation, exercises, and feedback |
+| 651–750 | Learner model, progress tracking, review scheduling, and personalization controls |
+| 751–850 | Reading, listening, writing, speaking-related learning support, and assessment |
+| 851–930 | Evaluation datasets, quality assurance, safety, reliability, and regression testing |
+| 931–980 | Privacy, security, accessibility, observability, and operational readiness |
+| 981–1000 | Release validation, documentation, deployment, and post-release review |
+
+The roadmap is deliberately high-level. Each stage must receive its own scoped plan and acceptance criteria before implementation.
+
+## 11. Architecture decision records
+
+The following baseline decisions are adopted for planning and may be superseded through documented review:
+
+- **ADR-001 — Separate lexical facts from model inference.** Store sourced dictionary data separately from generated or inferred content so their confidence and provenance remain clear.
+- **ADR-002 — Model meanings as separate senses.** A lexical entry may contain multiple senses, each with its own grammatical, semantic, and usage metadata.
+- **ADR-003 — Treat provenance and licensing as required data.** Data ingestion must not bypass source and license review.
+- **ADR-004 — Make uncertainty a product behavior.** The system must be able to request context, present alternatives, or abstain.
+- **ADR-005 — Separate learner adaptation from model training.** Updating a learner profile is not the same as changing model weights; training requires its own controlled pipeline and evaluation.
+
+## 12. Stage ledger
+
+| Stage | Name | Status | Evidence / exit condition |
+|---|---|---|---|
+| 001 | Project charter and delivery protocol | IN PROGRESS | This file committed to `main`, fetched back, and checked against the acceptance checklist |
+| 002 | Requirements and acceptance-test catalogue | NOT STARTED | Separate approved requirements artifact and traceable test cases |
+
+**Verified completed stages:** 0 / 1,000  
+**Current stage:** 001
+
+## 13. Stage 001 acceptance checklist
+
+- [x] Confirm repository identity and owner.
+- [x] Confirm default branch and connector-reported push permission.
+- [x] Inspect the current README baseline.
+- [x] Confirm that `PROJECT_MASTER.md` does not already exist on `main`.
+- [ ] Create and commit this charter to `main`.
+- [ ] Fetch the committed file from GitHub and verify its content.
+- [ ] Confirm the resulting commit SHA and final stage status.
+
+Stage 001 must remain **IN PROGRESS** until all checklist items pass. Stage 002 must not begin before then.
