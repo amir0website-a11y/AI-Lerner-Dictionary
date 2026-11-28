@@ -58,3 +58,8 @@ No language, framework, database, model provider, or hosting platform has been s
 
 - [API and inter-module contract specification](docs/api/API_AND_INTERMODULE_CONTRACTS.md)
 - [OpenAPI 3.1 machine-readable specification](docs/api/openapi-v1.json)
+
+## 2,000-stage roadmap alignment
+
+- [Alignment review and legacy-stage mapping](docs/roadmap/2000_STAGE_PRODUCT_ALIGNMENT.md)
+- [Machine-readable 2,000-stage map](docs/roadmap/2000_stage_alignment.json)
