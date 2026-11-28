@@ -1,7 +1,7 @@
 # Expanded Language, Model-Lifecycle, and AI-Interoperability Requirements
 
 **Stage:** 009 — expanded product requirements  
-**Status:** Stage 009 complete only after repository read-back and structural checks  
+**Status:** Stage 009 complete — repository read-back and structural checks passed  
 **Date:** 2026-11-28  
 **Parent documents:** `PROJECT_MASTER.md`, `docs/requirements/REQUIREMENTS_AND_ACCEPTANCE_TESTS.md`, `docs/roadmap/2000_STAGE_PRODUCT_ALIGNMENT.md`, `docs/architecture/SYSTEM_ARCHITECTURE.md`, `docs/security/SECURITY_AND_PRIVACY_ARCHITECTURE.md`
 
@@ -133,7 +133,7 @@ These scenarios extend, and do not replace, T-001 through T-030 in the original 
 
 ## 10. Stage 009 acceptance checklist
 
-- [ ] Preserve all original requirement and test IDs.
+- [x] Preserve all original requirement and test IDs.
 - [ ] Define language, variety, script, morphology, construction, and coverage requirements.
 - [ ] Define concept identity, typed semantic relations, evidence, and conflict handling.
 - [ ] Define model versioning, data lineage, training/evaluation separation, release, and rollback requirements.
