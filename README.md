@@ -6,7 +6,7 @@ The initial learning path emphasizes English with Persian explanations and cross
 
 ## Project status
 
-**Foundation design phase — Stage 008 complete (8 / 2,000 stages).**
+**Foundation and requirements-design phase — Stage 009 complete (9 / 2,000 stages).**
 
 The repository currently contains product specifications, requirements, architecture, data/API contracts, roadmap alignment, and security/privacy design. It does **not** yet contain an executable application, deployed AI model, production lexical database, or runtime security controls. A capability described in these documents is a planned requirement, not an implemented feature.
 
@@ -25,7 +25,7 @@ The repository currently contains product specifications, requirements, architec
 - [Project charter and 2,000-stage roadmap](PROJECT_MASTER.md)
 - [2,000-stage alignment review](docs/roadmap/2000_STAGE_PRODUCT_ALIGNMENT.md)
 - [Machine-readable roadmap alignment](docs/roadmap/2000_stage_alignment.json)
-- [Requirements and acceptance-test catalogue](docs/requirements/REQUIREMENTS_AND_ACCEPTANCE_TESTS.md)
+- [Requirements and acceptance-test catalogue](docs/requirements/REQUIREMENTS_AND_ACCEPTANCE_TESTS.md)\n- [Expanded language, model-lifecycle, and AI-interoperability requirements — Stage 009](docs/requirements/EXPANDED_LANGUAGE_AND_AI_INTEROPERABILITY_REQUIREMENTS.md)
 - [AI-first system architecture](docs/architecture/SYSTEM_ARCHITECTURE.md)
 - [Machine-readable architecture contract](docs/architecture/architecture-contract.json)
 - [Repository baseline audit](docs/repository/REPOSITORY_BASELINE_AUDIT.md)
