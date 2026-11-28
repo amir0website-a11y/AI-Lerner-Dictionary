@@ -116,3 +116,19 @@ This is a target layout, not a claim that these directories currently exist.
 **Stage 004 result:** COMPLETE — repository inventory and documentation-baseline checks passed.
 
 **Scope limitation:** This stage did not execute application tests, scan dependencies, or validate a running service because the repository contains no application source or dependency manifest. Those tests become applicable after the implementation stack is selected and added.
+
+
+## 7. Final read-back verification record
+
+The committed README, audit report, and JSON inventory were fetched again from `main`. The JSON parsed successfully. Its pre-audit inventory was compared with the recursive Git tree, repository identity and branch facts were cross-checked against GitHub metadata, and the recorded absence of source, tests, CI, and dependency manifests was checked against the current tree.
+
+- [x] Audit report fetched back from GitHub.
+- [x] Machine-readable inventory fetched back and parsed as JSON.
+- [x] README fetched back and checked for truthful implementation status.
+- [x] Repository identity and default branch cross-checked.
+- [x] Branch protection state cross-checked.
+- [x] Pre-audit file inventory reconciled with the observed tree.
+- [x] Absence claims reconciled with the observed tree.
+- [x] Master ledger intentionally left unchanged until this verification passed.
+
+**Read-back verification:** PASS.
