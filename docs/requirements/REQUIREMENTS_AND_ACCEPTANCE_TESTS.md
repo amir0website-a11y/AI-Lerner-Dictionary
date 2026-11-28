@@ -2,7 +2,7 @@
 
 **Project:** AI Learner Dictionary  
 **Stage:** 002 — Requirements and acceptance-test catalogue  
-**Status:** Draft baseline for staged implementation; this document does not claim that any listed capability exists yet.  
+**Status:** Stage 002 complete — requirements and initial acceptance catalogue committed and read-back verified. Listed capabilities remain planned until implemented and tested.  
 **Parent charter:** `/PROJECT_MASTER.md`  
 **Date:** 2026-11-28
 
@@ -256,9 +256,9 @@ These decisions require dedicated research, prototypes, licensing review, measur
 - [x] Define data provenance, licensing, privacy, and security requirements.
 - [x] Define the difference between learner-state updates and neural model training.
 - [x] Create initial acceptance scenarios for contextual meaning, ambiguity, idioms, grammar, learner feedback, and data integrity.
-- [ ] Commit this catalogue to `main`.
-- [ ] Fetch the committed file and verify key sections and requirement/test IDs.
-- [ ] Update the master stage ledger only after verification.
+- [x] Commit this catalogue to `main`.
+- [x] Fetch the committed file and verify key sections and requirement/test IDs.
+- [x] Update the master stage ledger only after verification.
 
 **Stage 002 status:** IN PROGRESS until commit and read-back verification pass.  
 **Verified completed stages at document creation:** 1 / 1,000.
