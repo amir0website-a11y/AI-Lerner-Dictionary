@@ -918,5 +918,21 @@
     "Learner identity and authorization are verified server-side.",
     "Raw context is not retained in routine logs by default.",
     "This specification is not an implementation or deployment claim."
-  ]
+  ],
+  "x-verification": {
+    "status": "structurally_verified_not_implemented",
+    "openapi_version": "3.1.0",
+    "local_schema_reference_count": 33,
+    "all_local_references_resolve": true,
+    "documented_route_count": 4,
+    "typed_response_payloads": true,
+    "uncertainty_outcomes": [
+      "resolved",
+      "ambiguous",
+      "insufficient_context",
+      "out_of_coverage"
+    ],
+    "runtime_server_deployed": false,
+    "contract_tests_executed_against_server": false
+  }
 }
