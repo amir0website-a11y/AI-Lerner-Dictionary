@@ -454,7 +454,22 @@
         "additionalProperties": false
       },
       "LexicalSearchResponse": {
-        "$ref": "#/components/schemas/Envelope"
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Envelope"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/LexicalSearchData"
+              }
+            },
+            "required": [
+              "data"
+            ]
+          }
+        ]
       },
       "LexicalSense": {
         "type": "object",
@@ -575,7 +590,22 @@
         "additionalProperties": false
       },
       "LexicalEntryResponse": {
-        "$ref": "#/components/schemas/Envelope"
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Envelope"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/LexicalEntryData"
+              }
+            },
+            "required": [
+              "data"
+            ]
+          }
+        ]
       },
       "InterpretationRequest": {
         "type": "object",
@@ -764,7 +794,22 @@
         "additionalProperties": false
       },
       "InterpretationResponse": {
-        "$ref": "#/components/schemas/Envelope"
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Envelope"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/InterpretationData"
+              }
+            },
+            "required": [
+              "data"
+            ]
+          }
+        ]
       },
       "HealthResponse": {
         "type": "object",
