@@ -1,0 +1,212 @@
+{
+  "schema_version": "1.0.0",
+  "project": "AI Learner Dictionary",
+  "review_id": "ALIGN-2026-11-28-01",
+  "review_type": "one_time_non_numbered_alignment",
+  "date": "2026-11-28",
+  "target_plan": {
+    "total_numbered_stages": 2000,
+    "workstream_count": 20,
+    "stages_per_workstream": 100,
+    "product_scope": "commercial_ai_language_knowledge_and_learning_engine"
+  },
+  "product_capabilities": [
+    "structured_multilingual_lexical_and_conceptual_knowledge",
+    "contextual_word_expression_sentence_and_passage_interpretation",
+    "neural_language_understanding_grounded_by_retrieval_and_evidence",
+    "teaching_and_evaluated_learning",
+    "versioned_model_training_adaptation_inference_and_evaluation_lifecycles",
+    "portable_knowledge_packages_and_external_ai_interoperability",
+    "recipient_side_compatibility_and_knowledge_consumption_validation"
+  ],
+  "explicit_non_claims": [
+    "human_like_general_intelligence",
+    "autonomous_permanent_model_learning_from_conversation",
+    "successful_external_model_weight_training_without_direct_evidence",
+    "production_runtime_or_deployment",
+    "validated_large_scale_multilingual_coverage"
+  ],
+  "legacy_stage_mapping": [
+    {
+      "legacy_stage": 1,
+      "name": "Project charter",
+      "status": "complete_under_former_plan",
+      "alignment": "reusable_but_scope_and_roadmap_require_update",
+      "follow_up": [
+        "update_master_charter",
+        "preserve_legacy_history"
+      ]
+    },
+    {
+      "legacy_stage": 2,
+      "name": "Requirements catalogue",
+      "status": "complete_under_former_plan",
+      "alignment": "initial_catalogue_is_too_narrow_for_expanded_scope",
+      "follow_up": [
+        "multilingual_requirements",
+        "conceptual_knowledge_requirements",
+        "ai_knowledge_transfer_requirements",
+        "recipient_ai_acceptance_tests"
+      ]
+    },
+    {
+      "legacy_stage": 3,
+      "name": "System architecture",
+      "status": "complete_under_former_plan",
+      "alignment": "hybrid_neuro_symbolic_baseline_reusable_but_missing_new_modules",
+      "follow_up": [
+        "concept_ontology_and_knowledge_graph",
+        "model_training_and_evaluation_pipeline",
+        "knowledge_package_service",
+        "external_ai_adapters"
+      ]
+    },
+    {
+      "legacy_stage": 4,
+      "name": "Repository baseline audit",
+      "status": "complete_under_former_plan",
+      "alignment": "historical_point_in_time_inventory_remains_valid",
+      "follow_up": [
+        "re_audit_before_runtime_foundation",
+        "add_executable_tests_and_ci_in_later_stages"
+      ]
+    },
+    {
+      "legacy_stage": 5,
+      "name": "Technology selection framework",
+      "status": "complete_under_former_plan",
+      "alignment": "decision_method_reusable_but_missing_new_workload_criteria",
+      "follow_up": [
+        "multilingual_benchmarks",
+        "training_pipeline_criteria",
+        "knowledge_portability_and_interoperability_criteria"
+      ]
+    },
+    {
+      "legacy_stage": 6,
+      "name": "Logical lexical data model",
+      "status": "complete_under_former_plan",
+      "alignment": "lexical_model_is_a_subset_not_a_complete_language_knowledge_model",
+      "follow_up": [
+        "linguistic_concept_ontology",
+        "syntax_and_semantic_structures",
+        "cross_lingual_sense_links",
+        "knowledge_assertion_evidence_and_lineage"
+      ]
+    },
+    {
+      "legacy_stage": 7,
+      "name": "API and inter-module contracts",
+      "status": "complete_under_former_plan",
+      "alignment": "initial_dictionary_api_is_insufficient_for_full_product",
+      "follow_up": [
+        "sentence_and_concept_apis",
+        "knowledge_export_import_contracts",
+        "external_ai_adapters",
+        "model_and_evaluation_operations"
+      ]
+    }
+  ],
+  "workstreams": [
+    {
+      "range": "001-100",
+      "name": "Foundation, requirements, architecture and governance"
+    },
+    {
+      "range": "101-200",
+      "name": "Linguistic scope, ontology and language inventory"
+    },
+    {
+      "range": "201-300",
+      "name": "Sources, licensing and corpus acquisition"
+    },
+    {
+      "range": "301-400",
+      "name": "Data processing, annotation and ingestion"
+    },
+    {
+      "range": "401-500",
+      "name": "Lexical knowledge"
+    },
+    {
+      "range": "501-600",
+      "name": "Morphology, phonology and pronunciation"
+    },
+    {
+      "range": "601-700",
+      "name": "Grammar and syntax"
+    },
+    {
+      "range": "701-800",
+      "name": "Semantics, pragmatics, discourse and cross-lingual alignment"
+    },
+    {
+      "range": "801-900",
+      "name": "Contextual sentence and passage understanding"
+    },
+    {
+      "range": "901-1000",
+      "name": "Neural models and training/adaptation pipelines"
+    },
+    {
+      "range": "1001-1100",
+      "name": "Retrieval, grounding and hybrid reasoning"
+    },
+    {
+      "range": "1101-1200",
+      "name": "Teaching and learner adaptation"
+    },
+    {
+      "range": "1201-1300",
+      "name": "Evaluation science and regression"
+    },
+    {
+      "range": "1301-1400",
+      "name": "AI-to-AI knowledge exchange and interoperability"
+    },
+    {
+      "range": "1401-1500",
+      "name": "Multilingual expansion and coverage certification"
+    },
+    {
+      "range": "1501-1600",
+      "name": "Application, developer platform and integrations"
+    },
+    {
+      "range": "1601-1700",
+      "name": "Security, privacy, safety and governance"
+    },
+    {
+      "range": "1701-1800",
+      "name": "Infrastructure, reliability and cost"
+    },
+    {
+      "range": "1801-1900",
+      "name": "Commercial readiness and customer validation"
+    },
+    {
+      "range": "1901-2000",
+      "name": "End-to-end acceptance and release"
+    }
+  ],
+  "cross_cutting_gates": [
+    "evidence_and_provenance",
+    "measured_coverage",
+    "reproducible_evaluation",
+    "neural_quality_and_calibration",
+    "knowledge_exchange_compatibility_and_permissions",
+    "data_rights_and_licensing",
+    "privacy_and_security",
+    "versioned_artifacts",
+    "honest_completion_reporting"
+  ],
+  "accounting": {
+    "alignment_is_numbered_stage": false,
+    "legacy_stages_preserved": true,
+    "legacy_stages_completed": 7,
+    "expanded_product_runtime_implemented": false,
+    "trained_model_evidenced": false,
+    "external_ai_transfer_evidenced": false,
+    "next_numbered_stage": 8
+  }
+}
