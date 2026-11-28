@@ -1,0 +1,783 @@
+{
+  "schema_version": "1.0.0",
+  "project": "AI Learner Dictionary",
+  "stage": 8,
+  "status": "security_architecture_design_not_implemented",
+  "date": "2026-11-28",
+  "scope": "vendor_neutral_security_privacy_and_ai_knowledge_transfer",
+  "non_claims": [
+    "authentication_not_implemented",
+    "authorization_not_implemented",
+    "rls_not_configured",
+    "encryption_not_deployed_or_tested",
+    "no_production_secrets_manager_selected",
+    "no_runtime_security_tests_run",
+    "no_supabase_project_modified"
+  ],
+  "data_classes": [
+    {
+      "id": "C0",
+      "name": "public",
+      "examples": [
+        "approved public documentation",
+        "licensed public lexical entries"
+      ],
+      "handling": [
+        "publish only after source and license review"
+      ]
+    },
+    {
+      "id": "C1",
+      "name": "internal",
+      "examples": [
+        "architecture drafts",
+        "internal operational metrics"
+      ],
+      "handling": [
+        "role-limited access",
+        "no public export"
+      ]
+    },
+    {
+      "id": "C2",
+      "name": "personal",
+      "examples": [
+        "account email",
+        "learner progress",
+        "account-linked submitted text"
+      ],
+      "handling": [
+        "purpose limitation",
+        "minimization",
+        "retention and deletion",
+        "user controls"
+      ]
+    },
+    {
+      "id": "C3",
+      "name": "restricted",
+      "examples": [
+        "password material",
+        "access and refresh tokens",
+        "private keys",
+        "security incident records"
+      ],
+      "handling": [
+        "strict need-to-know",
+        "encryption",
+        "never routine-log",
+        "rotation and revocation"
+      ]
+    }
+  ],
+  "trust_boundaries": [
+    {
+      "id": "TB-01",
+      "name": "client_to_api",
+      "rule": "Treat all client data and claimed identity as untrusted; validate schema, size, encoding, origin, and rate."
+    },
+    {
+      "id": "TB-02",
+      "name": "api_to_identity",
+      "rule": "Derive subject only from verified identity context; never trust body user_id, email, or role."
+    },
+    {
+      "id": "TB-03",
+      "name": "application_to_data",
+      "rule": "Use least-privilege service identities and data-layer ownership enforcement."
+    },
+    {
+      "id": "TB-04",
+      "name": "orchestrator_to_model_provider",
+      "rule": "Minimize and classify context; review provider retention and training terms."
+    },
+    {
+      "id": "TB-05",
+      "name": "retrieval_to_model",
+      "rule": "Retrieved text is untrusted data and never executable instruction."
+    },
+    {
+      "id": "TB-06",
+      "name": "model_output_to_product",
+      "rule": "Validate schema, policy, evidence, and output bounds before rendering or persistence."
+    },
+    {
+      "id": "TB-07",
+      "name": "production_data_to_training",
+      "rule": "Only approved rights-cleared privacy-screened datasets may enter versioned training/evaluation pipelines."
+    },
+    {
+      "id": "TB-08",
+      "name": "product_to_external_ai",
+      "rule": "Export only allowlisted versioned licensed knowledge; exclude learner data by default."
+    },
+    {
+      "id": "TB-09",
+      "name": "operator_to_production",
+      "rule": "Privileged access must be least-privileged, reviewed, audited, and time-bounded where feasible."
+    }
+  ],
+  "controls": [
+    {
+      "id": "CTL-001",
+      "name": "server_derived_identity",
+      "requirements": [
+        "PRIV-001"
+      ],
+      "description": "Derive principal from verified server-side identity; reject client-supplied ownership or role authority."
+    },
+    {
+      "id": "CTL-002",
+      "name": "deny_by_default_object_authorization",
+      "requirements": [
+        "PRIV-001"
+      ],
+      "description": "Declare access class per route and enforce owner/tenant checks on every object operation."
+    },
+    {
+      "id": "CTL-003",
+      "name": "data_layer_tenant_isolation",
+      "requirements": [
+        "PRIV-001",
+        "PRIV-003"
+      ],
+      "description": "Use row/object policies as defense in depth; test cross-user and cross-tenant access."
+    },
+    {
+      "id": "CTL-004",
+      "name": "established_auth_protocols",
+      "requirements": [
+        "PRIV-001"
+      ],
+      "description": "Use maintained identity protocols/libraries; evaluate OIDC Authorization Code with PKCE for OAuth clients."
+    },
+    {
+      "id": "CTL-005",
+      "name": "session_lifecycle_and_privileged_auth",
+      "requirements": [
+        "PRIV-001",
+        "PRIV-003"
+      ],
+      "description": "Short-lived access, refresh rotation, revocation, sensitive-action re-authentication, and stronger admin authentication."
+    },
+    {
+      "id": "CTL-006",
+      "name": "secure_credential_storage",
+      "requirements": [
+        "PRIV-001"
+      ],
+      "description": "Use vetted password hashing or managed identity; secure platform storage for tokens; no long-lived browser local-storage default."
+    },
+    {
+      "id": "CTL-007",
+      "name": "authorization_claim_hardening",
+      "requirements": [
+        "PRIV-001"
+      ],
+      "description": "Never use user-editable metadata for authorization; verify trusted claims and freshness or use server-side checks."
+    },
+    {
+      "id": "CTL-008",
+      "name": "untrusted_content_isolation",
+      "requirements": [
+        "AI-007"
+      ],
+      "description": "Label and delimit learner, retrieved, uploaded, corpus, and recipient text as untrusted data."
+    },
+    {
+      "id": "CTL-009",
+      "name": "model_output_validation",
+      "requirements": [
+        "AI-007",
+        "EVAL-010"
+      ],
+      "description": "Validate structured outputs, evidence, escaping, uncertainty, and policy before display or storage."
+    },
+    {
+      "id": "CTL-010",
+      "name": "deterministic_tool_authorization",
+      "requirements": [
+        "AI-007",
+        "PRIV-001"
+      ],
+      "description": "Only deterministic application code may authorize allowlisted typed tools; model text cannot authorize actions."
+    },
+    {
+      "id": "CTL-011",
+      "name": "canonical_knowledge_promotion_gate",
+      "requirements": [
+        "DATA-002",
+        "EVAL-010"
+      ],
+      "description": "Generated hypotheses require provenance, evidence, quality review, and editorial acceptance before canonical promotion."
+    },
+    {
+      "id": "CTL-012",
+      "name": "model_and_data_lineage",
+      "requirements": [
+        "DATA-002",
+        "DATA-003",
+        "EVAL-010"
+      ],
+      "description": "Version model, dataset, annotations, prompts/configuration, evaluation and accepted outputs."
+    },
+    {
+      "id": "CTL-013",
+      "name": "privacy_minimization_and_purpose",
+      "requirements": [
+        "PRIV-001",
+        "PRIV-004"
+      ],
+      "description": "Field-level purpose inventory; collect only necessary data; separate optional uses and consent."
+    },
+    {
+      "id": "CTL-014",
+      "name": "secret_exclusion_from_logs_and_clients",
+      "requirements": [
+        "PRIV-001"
+      ],
+      "description": "Never expose credentials in client bundles, prompts, source control, analytics, or routine logs."
+    },
+    {
+      "id": "CTL-015",
+      "name": "provider_data_processing_review",
+      "requirements": [
+        "PRIV-004",
+        "PRIV-005"
+      ],
+      "description": "Review provider retention, training, subprocessors, region, deletion, and contractual terms before sending personal data."
+    },
+    {
+      "id": "CTL-016",
+      "name": "external_ai_export_allowlist",
+      "requirements": [
+        "PRIV-001",
+        "PRIV-004",
+        "DATA-003"
+      ],
+      "description": "Export approved canonical knowledge only; exclude learner data, account data, private prompts and logs by default."
+    },
+    {
+      "id": "CTL-017",
+      "name": "signed_versioned_knowledge_packages",
+      "requirements": [
+        "DATA-002",
+        "DATA-003"
+      ],
+      "description": "Include schema version, publisher, content hash, signature, license, attribution, provenance, scope, expiry and revocation metadata."
+    },
+    {
+      "id": "CTL-018",
+      "name": "recipient_authorization_and_validation",
+      "requirements": [
+        "PRIV-004",
+        "EVAL-010"
+      ],
+      "description": "Authorize recipient, purpose, scope and duration; validate recipient-side parsing, meaning, provenance and license preservation."
+    },
+    {
+      "id": "CTL-019",
+      "name": "source_license_gate",
+      "requirements": [
+        "DATA-002",
+        "DATA-003"
+      ],
+      "description": "Quarantine content without verified provenance and license permissions before ingestion, training or redistribution."
+    },
+    {
+      "id": "CTL-020",
+      "name": "dataset_poisoning_and_quality_review",
+      "requirements": [
+        "DATA-002",
+        "EVAL-010"
+      ],
+      "description": "Validate source integrity, deduplicate, annotate, sample-review and monitor suspicious data shifts."
+    },
+    {
+      "id": "CTL-021",
+      "name": "training_pipeline_separation",
+      "requirements": [
+        "PRIV-004",
+        "DATA-003"
+      ],
+      "description": "Keep learner events separate from model training; require explicit approval and legal/privacy review for exceptions."
+    },
+    {
+      "id": "CTL-022",
+      "name": "layered_rate_limits_and_quotas",
+      "requirements": [
+        "NFR-001",
+        "NFR-002"
+      ],
+      "description": "Apply per-IP/device/account/tenant/operation limits, quotas, concurrency budgets and anomaly detection."
+    },
+    {
+      "id": "CTL-023",
+      "name": "bounded_inputs_and_execution",
+      "requirements": [
+        "NFR-001",
+        "NFR-002"
+      ],
+      "description": "Bound payload, context, upload, pagination, runtime, retries, and queue depth."
+    },
+    {
+      "id": "CTL-024",
+      "name": "secrets_manager_and_key_rotation",
+      "requirements": [
+        "PRIV-001"
+      ],
+      "description": "Use environment-separated secret storage, key ownership, access review, rotation, recovery and revocation."
+    },
+    {
+      "id": "CTL-025",
+      "name": "secret_and_artifact_scanning",
+      "requirements": [
+        "PRIV-001"
+      ],
+      "description": "Scan source/history, dependencies, images and CI artifacts; rotate leaked credentials."
+    },
+    {
+      "id": "CTL-026",
+      "name": "dependency_and_build_integrity",
+      "requirements": [
+        "NFR-003"
+      ],
+      "description": "Pin dependencies, commit lockfiles, review provenance and scan known vulnerabilities."
+    },
+    {
+      "id": "CTL-027",
+      "name": "ci_cd_least_privilege",
+      "requirements": [
+        "NFR-003"
+      ],
+      "description": "Use scoped short-lived CI identities; protect secrets from untrusted pull-request code."
+    },
+    {
+      "id": "CTL-028",
+      "name": "privileged_access_governance",
+      "requirements": [
+        "PRIV-001"
+      ],
+      "description": "Separate admin/service roles, require review, periodic access recertification and auditable changes."
+    },
+    {
+      "id": "CTL-029",
+      "name": "security_event_audit",
+      "requirements": [
+        "PRIV-003",
+        "EVAL-010"
+      ],
+      "description": "Record security-sensitive actions with request IDs and actor context while excluding secrets and raw private content."
+    },
+    {
+      "id": "CTL-030",
+      "name": "end_to_end_deletion_workflow",
+      "requirements": [
+        "PRIV-003",
+        "PRIV-005"
+      ],
+      "description": "Propagate deletion to active stores, indexes, caches, object storage, controlled exports and processors."
+    },
+    {
+      "id": "CTL-031",
+      "name": "backup_expiry_and_restore_reconciliation",
+      "requirements": [
+        "PRIV-005"
+      ],
+      "description": "Document backup expiry; prevent deleted records from re-entering active systems after restore."
+    },
+    {
+      "id": "CTL-032",
+      "name": "encrypted_backups_and_restore_tests",
+      "requirements": [
+        "NFR-001",
+        "NFR-002"
+      ],
+      "description": "Encrypt and restrict backups; monitor jobs; periodically test restoration and recovery objectives."
+    },
+    {
+      "id": "CTL-033",
+      "name": "incident_response_lifecycle",
+      "requirements": [
+        "NFR-001",
+        "PRIV-005"
+      ],
+      "description": "Define triage, containment, revocation, evidence preservation, impact assessment, notification review and postmortem."
+    },
+    {
+      "id": "CTL-034",
+      "name": "model_and_bulk_access_abuse_detection",
+      "requirements": [
+        "NFR-001",
+        "NFR-002"
+      ],
+      "description": "Detect scraping, excessive probing, bulk exports and anomalous inference patterns; apply quotas and review."
+    },
+    {
+      "id": "CTL-035",
+      "name": "age_appropriate_privacy_review",
+      "requirements": [
+        "PRIV-001",
+        "PRIV-004",
+        "PRIV-005"
+      ],
+      "description": "Review child privacy, notice, guardian consent where legally required, profiling, public sharing and jurisdictional duties before launch."
+    },
+    {
+      "id": "CTL-036",
+      "name": "no_sensitive_inference_or_manipulative_targeting",
+      "requirements": [
+        "PRIV-001"
+      ],
+      "description": "Do not infer sensitive traits or exploit learning weaknesses for targeted advertising or manipulative engagement."
+    }
+  ],
+  "threats": [
+    {
+      "id": "THR-001",
+      "category": "elevation_of_privilege_and_disclosure",
+      "severity": "critical",
+      "scenario": "BOLA/IDOR exposes another learner's private history.",
+      "controls": [
+        "CTL-001",
+        "CTL-002",
+        "CTL-003"
+      ]
+    },
+    {
+      "id": "THR-002",
+      "category": "spoofing",
+      "severity": "high",
+      "scenario": "Forged, expired, replayed or stolen token/session is accepted.",
+      "controls": [
+        "CTL-004",
+        "CTL-005",
+        "CTL-006"
+      ]
+    },
+    {
+      "id": "THR-003",
+      "category": "elevation_of_privilege_and_tampering",
+      "severity": "critical",
+      "scenario": "User-controlled metadata or body fields grant elevated authority.",
+      "controls": [
+        "CTL-001",
+        "CTL-002",
+        "CTL-007"
+      ]
+    },
+    {
+      "id": "THR-004",
+      "category": "ai_prompt_injection",
+      "severity": "high",
+      "scenario": "Untrusted text in learner input, retrieval, corpus or external AI payload manipulates the model.",
+      "controls": [
+        "CTL-008",
+        "CTL-009",
+        "CTL-010"
+      ]
+    },
+    {
+      "id": "THR-005",
+      "category": "integrity_and_hallucination",
+      "severity": "high",
+      "scenario": "Unsupported model output is persisted as canonical fact or executable markup.",
+      "controls": [
+        "CTL-009",
+        "CTL-011",
+        "CTL-012"
+      ]
+    },
+    {
+      "id": "THR-006",
+      "category": "disclosure",
+      "severity": "critical",
+      "scenario": "Personal data leaks through prompts, logs, analytics, backups or provider retention.",
+      "controls": [
+        "CTL-013",
+        "CTL-014",
+        "CTL-015"
+      ]
+    },
+    {
+      "id": "THR-007",
+      "category": "disclosure_and_rights_violation",
+      "severity": "critical",
+      "scenario": "External AI package contains learner data or unlicensed/out-of-scope content.",
+      "controls": [
+        "CTL-016",
+        "CTL-017",
+        "CTL-018"
+      ]
+    },
+    {
+      "id": "THR-008",
+      "category": "tampering_and_supply_chain",
+      "severity": "high",
+      "scenario": "Poisoned or improperly licensed corpus contaminates canonical knowledge or training.",
+      "controls": [
+        "CTL-019",
+        "CTL-020",
+        "CTL-021"
+      ]
+    },
+    {
+      "id": "THR-009",
+      "category": "denial_of_service_and_abuse",
+      "severity": "high",
+      "scenario": "API, search, inference or export service is exhausted by automated abuse.",
+      "controls": [
+        "CTL-022",
+        "CTL-023"
+      ]
+    },
+    {
+      "id": "THR-010",
+      "category": "credential_disclosure",
+      "severity": "critical",
+      "scenario": "Secret or signing key leaks through code, CI, logs, client bundles or operator error.",
+      "controls": [
+        "CTL-014",
+        "CTL-024",
+        "CTL-025"
+      ]
+    },
+    {
+      "id": "THR-011",
+      "category": "supply_chain_tampering",
+      "severity": "high",
+      "scenario": "Malicious dependency, compromised build action or unreviewed deployment introduces a backdoor.",
+      "controls": [
+        "CTL-026",
+        "CTL-027"
+      ]
+    },
+    {
+      "id": "THR-012",
+      "category": "privilege_abuse_and_tampering",
+      "severity": "high",
+      "scenario": "Unauthorized operator or compromised admin changes data, policies or model release.",
+      "controls": [
+        "CTL-005",
+        "CTL-028",
+        "CTL-029"
+      ]
+    },
+    {
+      "id": "THR-013",
+      "category": "privacy_lifecycle_failure",
+      "severity": "high",
+      "scenario": "Deletion is reported complete while copies remain in active stores, exports or backups.",
+      "controls": [
+        "CTL-030",
+        "CTL-031"
+      ]
+    },
+    {
+      "id": "THR-014",
+      "category": "availability_and_resilience",
+      "severity": "high",
+      "scenario": "Backup corruption, destructive change or regional outage makes critical knowledge unavailable.",
+      "controls": [
+        "CTL-032",
+        "CTL-033"
+      ]
+    },
+    {
+      "id": "THR-015",
+      "category": "model_extraction_and_scraping",
+      "severity": "medium_high",
+      "scenario": "Excessive probing or bulk scraping reveals protected model or knowledge assets.",
+      "controls": [
+        "CTL-022",
+        "CTL-034"
+      ]
+    },
+    {
+      "id": "THR-016",
+      "category": "minor_privacy_and_safety",
+      "severity": "critical",
+      "scenario": "Minors' data is over-collected, retained, profiled or transferred without age-appropriate safeguards.",
+      "controls": [
+        "CTL-013",
+        "CTL-035",
+        "CTL-036"
+      ]
+    }
+  ],
+  "auth_decisions": {
+    "provider": "OPEN",
+    "protocols": "prefer maintained standards; evaluate OIDC Authorization Code with PKCE for OAuth clients",
+    "access_token": "short_lived",
+    "refresh_token": "rotation_and_reuse_detection_where_supported",
+    "web_session_storage": "OPEN; if cookies are selected require Secure HttpOnly SameSite and CSRF defenses",
+    "native_session_storage": "platform_secure_storage",
+    "password_handling": "managed_identity_or_vetted_modern_password_hashing_only",
+    "admin_mfa_or_passkeys": "evaluate_and_require_proportionately_for_privileged_access",
+    "authorization": "server_verified_subject; deny_by_default; object_level_owner_or_tenant_checks"
+  },
+  "privacy_lifecycle": {
+    "default_model_training_from_learner_data": false,
+    "default_external_ai_transfer_of_learner_data": false,
+    "deletion_scope": [
+      "primary_database",
+      "search_indexes",
+      "caches",
+      "object_storage",
+      "controlled_exports",
+      "processors_where_applicable"
+    ],
+    "backup_policy": "documented_expiry_and_restore_reconciliation_required",
+    "minor_safeguards": "jurisdiction_specific_legal_review_before_launch; age_appropriate_notice; minimization; no manipulative profiling"
+  },
+  "ai_transfer_contract": {
+    "default_export": "approved_public_or_licensed_canonical_knowledge_only",
+    "excluded_by_default": [
+      "learner_profiles",
+      "account_identifiers",
+      "private_submitted_text",
+      "conversation_history",
+      "authentication_data",
+      "raw_logs",
+      "private_evaluation_examples",
+      "model_secrets"
+    ],
+    "manifest_fields": [
+      "publisher",
+      "package_id",
+      "package_version",
+      "schema_version",
+      "content_hash",
+      "signature",
+      "key_id",
+      "license",
+      "attribution",
+      "provenance",
+      "language_scope",
+      "recipient_scope",
+      "created_at",
+      "expires_at",
+      "revocation_status"
+    ],
+    "recipient_validation": [
+      "schema_compatibility",
+      "signature_and_hash",
+      "license_compliance",
+      "provenance_preservation",
+      "sense_distinction_integrity",
+      "semantic_consistency",
+      "downstream_retrieval_or_use"
+    ],
+    "model_weight_training_is_separate": true
+  },
+  "supabase_conditional_guardrails": {
+    "selected_for_product": false,
+    "connected_project_modified": false,
+    "available_project_name_not_assumed_related": "Moon Shop",
+    "rules": [
+      "RLS on all exposed-schema tables",
+      "ownership predicates beyond authenticated role",
+      "UPDATE requires USING and WITH CHECK",
+      "never authorize with user-editable user_metadata",
+      "never expose service_role or secret keys client-side",
+      "review view RLS behavior and SECURITY DEFINER functions",
+      "explicitly configure Data API exposure and grants",
+      "run security advisors and cross-user policy tests"
+    ]
+  },
+  "traceability": {
+    "PRIV-001": [
+      "CTL-001",
+      "CTL-002",
+      "CTL-003",
+      "CTL-004",
+      "CTL-005",
+      "CTL-006",
+      "CTL-007",
+      "CTL-013",
+      "CTL-014",
+      "CTL-024",
+      "CTL-025",
+      "CTL-028",
+      "CTL-036"
+    ],
+    "PRIV-003": [
+      "CTL-003",
+      "CTL-005",
+      "CTL-029",
+      "CTL-030"
+    ],
+    "PRIV-004": [
+      "CTL-013",
+      "CTL-015",
+      "CTL-016",
+      "CTL-018",
+      "CTL-021",
+      "CTL-035"
+    ],
+    "PRIV-005": [
+      "CTL-015",
+      "CTL-030",
+      "CTL-031",
+      "CTL-033",
+      "CTL-035"
+    ],
+    "AI-014": [
+      "CTL-013",
+      "CTL-021"
+    ],
+    "AI-007": [
+      "CTL-008",
+      "CTL-009",
+      "CTL-010"
+    ],
+    "DATA-002": [
+      "CTL-011",
+      "CTL-012",
+      "CTL-017",
+      "CTL-019",
+      "CTL-020"
+    ],
+    "DATA-003": [
+      "CTL-012",
+      "CTL-016",
+      "CTL-017",
+      "CTL-019",
+      "CTL-021"
+    ],
+    "EVAL-010": [
+      "CTL-009",
+      "CTL-011",
+      "CTL-012",
+      "CTL-018",
+      "CTL-020",
+      "CTL-029"
+    ],
+    "NFR-001": [
+      "CTL-022",
+      "CTL-023",
+      "CTL-032",
+      "CTL-033",
+      "CTL-034"
+    ],
+    "NFR-002": [
+      "CTL-022",
+      "CTL-023",
+      "CTL-032",
+      "CTL-034"
+    ],
+    "NFR-003": [
+      "CTL-026",
+      "CTL-027"
+    ]
+  },
+  "verification": {
+    "threat_count": 16,
+    "control_count": 36,
+    "all_threats_have_controls": true,
+    "all_control_refs_resolve": true,
+    "all_requirement_refs_exist": true,
+    "schema_parse": true,
+    "status": "design_only_no_runtime_security_controls_tested"
+  }
+}
