@@ -260,5 +260,5 @@ These decisions require dedicated research, prototypes, licensing review, measur
 - [x] Fetch the committed file and verify key sections and requirement/test IDs.
 - [x] Update the master stage ledger only after verification.
 
-**Stage 002 status:** IN PROGRESS until commit and read-back verification pass.  
-**Verified completed stages at document creation:** 1 / 1,000.
+**Stage 002 status:** COMPLETE — committed to `main`, fetched back, and all catalogue validation checks passed.  
+**Verified completed stages:** 2 / 1,000.
