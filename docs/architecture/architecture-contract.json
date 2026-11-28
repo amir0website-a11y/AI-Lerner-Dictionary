@@ -1,0 +1,232 @@
+{
+  "contract_version": "1.0.0",
+  "project": "AI Learner Dictionary",
+  "stage": 3,
+  "status": "architecture_baseline_proposed_not_implemented",
+  "architecture_style": "hybrid_neuro_symbolic_modular_system",
+  "deployment_guidance": "start_modular_monolith_or_few_services_split_only_on_measured_need",
+  "model_strategy": {
+    "core_role": "neural_contextual_language_understanding_and_controlled_teaching_generation",
+    "provider_boundary": "model_gateway",
+    "provider_selected": false,
+    "model_selected": false,
+    "fine_tuning_enabled_by_default": false,
+    "promotion_requires": [
+      "versioned_gold_evaluation",
+      "challenge_set",
+      "calibration_and_abstention_checks",
+      "regression_check",
+      "privacy_and_security_review",
+      "latency_and_cost_review",
+      "rollback_plan"
+    ]
+  },
+  "modules": [
+    {
+      "id": "client",
+      "responsibility": "dictionary_search_context_questions_learning_and_user_controls",
+      "owns_data": false
+    },
+    {
+      "id": "api_identity",
+      "responsibility": "authentication_authorization_validation_rate_limits_versioned_api",
+      "owns_data": false
+    },
+    {
+      "id": "application_orchestrator",
+      "responsibility": "coordinate_retrieval_model_validation_and_response_lifecycle",
+      "owns_data": false
+    },
+    {
+      "id": "language_understanding_engine",
+      "responsibility": "neural_context_encoding_expression_detection_sense_ranking_and_explanation_planning",
+      "owns_data": false
+    },
+    {
+      "id": "lexical_knowledge_service",
+      "responsibility": "canonical_entries_senses_forms_relations_and_provenance",
+      "owns_data": true,
+      "data_domain": "lexical"
+    },
+    {
+      "id": "model_gateway",
+      "responsibility": "provider_neutral_versioned_inference_timeout_and_error_normalization",
+      "owns_data": false
+    },
+    {
+      "id": "evidence_response_validator",
+      "responsibility": "validate_sense_references_evidence_outcome_and_response_contract",
+      "owns_data": false
+    },
+    {
+      "id": "learner_service",
+      "responsibility": "learner_profiles_events_mastery_estimates_and_review_schedule",
+      "owns_data": true,
+      "data_domain": "learner"
+    },
+    {
+      "id": "evaluation_platform",
+      "responsibility": "gold_sets_challenge_sets_regression_reports_and_release_gates",
+      "owns_data": true,
+      "data_domain": "evaluation"
+    },
+    {
+      "id": "operations_platform",
+      "responsibility": "privacy_safe_metrics_traces_health_security_and_release_metadata",
+      "owns_data": true,
+      "data_domain": "operations"
+    }
+  ],
+  "data_domains": [
+    {
+      "id": "lexical",
+      "canonical": true,
+      "contains": [
+        "entries",
+        "forms",
+        "senses",
+        "expressions",
+        "pronunciations",
+        "typed_relations",
+        "examples",
+        "source_records",
+        "review_records"
+      ],
+      "may_contain_learner_identifiers": false
+    },
+    {
+      "id": "learner",
+      "canonical": true,
+      "contains": [
+        "learner_profile",
+        "learning_events",
+        "mastery_estimates",
+        "review_schedule",
+        "consent_preferences"
+      ],
+      "access": "learner_scoped_authorized"
+    },
+    {
+      "id": "inference",
+      "canonical": false,
+      "contains": [
+        "candidate_senses",
+        "outcome_state",
+        "evidence_references",
+        "model_config_version",
+        "uncertainty_metadata"
+      ],
+      "may_write_lexical_facts": false
+    },
+    {
+      "id": "evaluation",
+      "canonical": true,
+      "contains": [
+        "gold_cases",
+        "challenge_cases",
+        "dataset_versions",
+        "evaluation_reports"
+      ],
+      "may_contain_private_learner_records": false
+    },
+    {
+      "id": "operations",
+      "canonical": true,
+      "contains": [
+        "request_ids",
+        "model_versions",
+        "latency_metrics",
+        "error_codes",
+        "privacy_safe_traces"
+      ],
+      "raw_learner_text_by_default": false
+    }
+  ],
+  "context_pipeline": [
+    "request_validation",
+    "input_and_target_analysis",
+    "lexical_candidate_retrieval",
+    "neural_context_interpretation",
+    "evidence_and_uncertainty_assessment",
+    "outcome_selection",
+    "level_controlled_teaching_generation",
+    "response_validation",
+    "response_delivery",
+    "policy_permitted_learner_event_update"
+  ],
+  "outcome_states": [
+    "resolved",
+    "ambiguous",
+    "insufficient_context",
+    "out_of_coverage",
+    "service_unavailable",
+    "invalid_request"
+  ],
+  "invariants": [
+    "model_output_never_writes_canonical_lexical_records_directly",
+    "learner_state_updates_are_not_model_training",
+    "lexical_facts_require_provenance_and_license_review",
+    "ambiguous_or_insufficient_context_must_not_be_silently_forced_to_one_sense",
+    "model_provider_and_version_are_explicit",
+    "learner_data_is_separated_from_public_lexical_data",
+    "evaluation_gold_data_is_separated_from_training_data",
+    "secrets_are_never_committed_to_source_control",
+    "retrieval_similarity_alone_does_not_establish_lexical_truth",
+    "fallback_behavior_is_explicit_and_testable"
+  ],
+  "deferred_decisions": [
+    "model_provider_and_model_version",
+    "database_and_vector_store",
+    "cloud_hosting_provider",
+    "service_decomposition",
+    "numeric_quality_latency_and_cost_thresholds",
+    "fine_tuning_decision"
+  ],
+  "traceability": {
+    "requirements_document": "docs/requirements/REQUIREMENTS_AND_ACCEPTANCE_TESTS.md",
+    "requirement_ids": [
+      "FR-013",
+      "FR-014",
+      "FR-015",
+      "FR-018",
+      "AI-001",
+      "AI-002",
+      "AI-003",
+      "AI-004",
+      "AI-005",
+      "AI-006",
+      "AI-007",
+      "AI-015",
+      "AI-016",
+      "DATA-001",
+      "DATA-002",
+      "DATA-003",
+      "PRIV-001",
+      "PRIV-002",
+      "PRIV-003",
+      "EVAL-001",
+      "EVAL-003",
+      "EVAL-004",
+      "EVAL-007",
+      "EVAL-008",
+      "EVAL-010"
+    ]
+  },
+  "stage_gate": {
+    "required_files": [
+      "docs/architecture/SYSTEM_ARCHITECTURE.md",
+      "docs/architecture/architecture-contract.json"
+    ],
+    "required_checks": [
+      "json_parse",
+      "required_module_inventory",
+      "required_data_domain_separation",
+      "pipeline_order",
+      "outcome_state_coverage",
+      "architecture_invariant_coverage",
+      "requirement_traceability",
+      "github_readback"
+    ],
+    "stage_003_complete_only_after_all_checks_pass": true
+  }
+}
