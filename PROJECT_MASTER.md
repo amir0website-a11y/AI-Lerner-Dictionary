@@ -165,10 +165,10 @@ The following baseline decisions are adopted for planning and may be superseded 
 | Stage | Name | Status | Evidence / exit condition |
 |---|---|---|---|
 | 001 | Project charter and delivery protocol | COMPLETE | Committed to `main`, fetched back, and all acceptance checks passed |
-| 002 | Requirements and acceptance-test catalogue | NOT STARTED | Separate approved requirements artifact and traceable test cases |
+| 002 | Requirements and acceptance-test catalogue | COMPLETE | 74 requirement IDs, 30 initial acceptance tests; committed and read-back verified |
 
-**Verified completed stages:** 1 / 1,000  
-**Current stage:** 002 (NOT STARTED)
+**Verified completed stages:** 2 / 1,000  
+**Current stage:** 003 (NOT STARTED)
 
 ## 13. Stage 001 acceptance checklist
 
@@ -181,3 +181,19 @@ The following baseline decisions are adopted for planning and may be superseded 
 - [x] Confirm the resulting commit SHA and final stage status.
 
 Stage 001 is **COMPLETE**: the file was committed to `main`, fetched back from GitHub, and its title, roadmap, stage ledger, acceptance checklist, and stage count were verified. Stage 002 remains **NOT STARTED**.
+
+
+## 14. Stage 002 acceptance record
+
+- [x] Product requirements explicitly define an AI-first English learning dictionary.
+- [x] Dictionary, contextual AI, teaching, learner adaptation, data, privacy, and evaluation requirements are separately identified.
+- [x] Stable requirement IDs, priorities, and acceptance conditions are present.
+- [x] Initial test catalogue contains T-001 through T-030.
+- [x] Neural model training is distinguished from learner-state updates.
+- [x] Requirements document committed to `main`.
+- [x] Requirements document fetched back and key sections, 74 requirement IDs, and 30 test IDs verified.
+- [x] Requirements document status updated and re-fetched successfully.
+
+**Stage 002 result:** COMPLETE.  
+**Evidence:** `docs/requirements/REQUIREMENTS_AND_ACCEPTANCE_TESTS.md`  
+**Requirements document commit:** `3add4f5d13bc6d8bbbd9818c697547578580fdf3`
