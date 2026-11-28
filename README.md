@@ -46,3 +46,9 @@ No language, framework, database, model provider, or hosting platform has been s
 
 - [Technology selection criteria and decision framework](docs/decisions/TECHNOLOGY_SELECTION_FRAMEWORK.md)
 - [Machine-readable technology selection rubric](docs/decisions/technology-selection-rubric.json)
+
+
+## Lexical data model
+
+- [Logical lexical data model and storage design](docs/data/LOGICAL_LEXICAL_DATA_MODEL.md)
+- [Machine-readable lexical data contract](docs/data/lexical-data-model.json)
