@@ -137,7 +137,15 @@
   ],
   "verification": {
     "weights_sum_to_100": true,
+    "markdown_and_json_weights_match": true,
+    "score_scale_valid": true,
+    "mandatory_gates_present": true,
+    "decision_ids_unique": true,
     "all_decisions_open_or_deferred": true,
+    "ai_evaluation_coverage_present": true,
+    "readme_links_verified": true,
+    "github_readback": true,
+    "json_parse": true,
     "no_candidate_selected": true,
     "no_benchmark_claimed": true
   }
