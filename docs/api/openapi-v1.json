@@ -1,0 +1,877 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AI Learner Dictionary API",
+    "version": "1.0.0",
+    "description": "Vendor-neutral initial API contract. Specification only; no server is deployed."
+  },
+  "servers": [
+    {
+      "url": "https://api.example.invalid",
+      "description": "Placeholder only; replace during deployment"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Lexical"
+    },
+    {
+      "name": "Interpretation"
+    },
+    {
+      "name": "Operations"
+    }
+  ],
+  "paths": {
+    "/v1/lexical/search": {
+      "post": {
+        "tags": [
+          "Lexical"
+        ],
+        "operationId": "searchLexical",
+        "summary": "Search words, inflections, and expressions",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LexicalSearchRequest"
+              },
+              "examples": {
+                "basic": {
+                  "value": {
+                    "query": "running",
+                    "language_tag": "en",
+                    "include_inflections": true,
+                    "include_expressions": true,
+                    "limit": 10
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Candidate list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LexicalSearchResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "413": {
+            "$ref": "#/components/responses/PayloadTooLarge"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        }
+      }
+    },
+    "/v1/lexical/entries/{entry_id}": {
+      "get": {
+        "tags": [
+          "Lexical"
+        ],
+        "operationId": "getLexicalEntry",
+        "summary": "Retrieve a published lexical entry and its senses",
+        "parameters": [
+          {
+            "name": "entry_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Entry retrieved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LexicalEntryResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/v1/interpretations": {
+      "post": {
+        "tags": [
+          "Interpretation"
+        ],
+        "operationId": "interpretInContext",
+        "summary": "Interpret a target word or expression in context",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InterpretationRequest"
+              },
+              "examples": {
+                "resolved": {
+                  "value": {
+                    "query": "bank",
+                    "context": "She deposited her salary at the bank.",
+                    "language_tag": "en",
+                    "explanation_language": "both",
+                    "learner_level": "B1",
+                    "task": "meaning",
+                    "max_alternatives": 3
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Interpretation outcome, including ambiguity or abstention",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InterpretationResponse"
+                },
+                "examples": {
+                  "resolved": {
+                    "value": {
+                      "request_id": "req_example_01",
+                      "api_version": "1.0.0",
+                      "data": {
+                        "outcome": "resolved",
+                        "selected_sense": {
+                          "sense_id": "sense_demo_01",
+                          "rank": 1
+                        },
+                        "alternatives": [],
+                        "evidence": [
+                          {
+                            "kind": "context_clue",
+                            "text": "deposited her salary"
+                          }
+                        ],
+                        "confidence": null,
+                        "explanation": {
+                          "text": "The sentence refers to a financial institution.",
+                          "language": "en",
+                          "content_origin": "ai_generated"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "413": {
+            "$ref": "#/components/responses/PayloadTooLarge"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/Timeout"
+          }
+        }
+      }
+    },
+    "/v1/health": {
+      "get": {
+        "tags": [
+          "Operations"
+        ],
+        "operationId": "health",
+        "summary": "Return minimal health status",
+        "responses": {
+          "200": {
+            "description": "Minimal health state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Optional authenticated mode; authorization is always verified server-side."
+      }
+    },
+    "schemas": {
+      "Envelope": {
+        "type": "object",
+        "required": [
+          "request_id",
+          "api_version",
+          "data"
+        ],
+        "properties": {
+          "request_id": {
+            "type": "string"
+          },
+          "api_version": {
+            "type": "string",
+            "const": "1.0.0"
+          },
+          "data": {
+            "type": "object"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Warning"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "Warning": {
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "required": [
+          "request_id",
+          "error"
+        ],
+        "properties": {
+          "request_id": {
+            "type": "string"
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "retryable"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "INVALID_REQUEST",
+                  "UNAUTHENTICATED",
+                  "FORBIDDEN",
+                  "NOT_FOUND",
+                  "CONFLICT",
+                  "PAYLOAD_TOO_LARGE",
+                  "RATE_LIMITED",
+                  "DEPENDENCY_UNAVAILABLE",
+                  "TIMEOUT",
+                  "INTERNAL_ERROR"
+                ]
+              },
+              "message": {
+                "type": "string"
+              },
+              "retryable": {
+                "type": "boolean"
+              },
+              "details": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "LexicalSearchRequest": {
+        "type": "object",
+        "required": [
+          "query",
+          "language_tag"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "language_tag": {
+            "type": "string",
+            "default": "en"
+          },
+          "include_inflections": {
+            "type": "boolean",
+            "default": true
+          },
+          "include_expressions": {
+            "type": "boolean",
+            "default": true
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10
+          },
+          "cursor": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "LexicalCandidate": {
+        "type": "object",
+        "required": [
+          "match_id",
+          "canonical_form",
+          "match_type",
+          "node_type"
+        ],
+        "properties": {
+          "match_id": {
+            "type": "string"
+          },
+          "entry_id": {
+            "type": "string"
+          },
+          "expression_id": {
+            "type": "string"
+          },
+          "canonical_form": {
+            "type": "string"
+          },
+          "matched_surface": {
+            "type": "string"
+          },
+          "match_type": {
+            "type": "string",
+            "enum": [
+              "exact",
+              "normalized",
+              "inflection",
+              "expression",
+              "suggestion"
+            ]
+          },
+          "node_type": {
+            "type": "string",
+            "enum": [
+              "entry",
+              "expression"
+            ]
+          },
+          "morphological_features": {
+            "type": "object"
+          },
+          "sense_summaries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "sense_id"
+              ],
+              "properties": {
+                "sense_id": {
+                  "type": "string"
+                },
+                "part_of_speech": {
+                  "type": "string"
+                },
+                "short_definition": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "review_state": {
+            "type": "string",
+            "enum": [
+              "approved",
+              "unreviewed",
+              "quarantined"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "LexicalSearchData": {
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LexicalCandidate"
+            }
+          },
+          "next_cursor": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "LexicalSearchResponse": {
+        "$ref": "#/components/schemas/Envelope"
+      },
+      "LexicalSense": {
+        "type": "object",
+        "required": [
+          "sense_id",
+          "sense_order"
+        ],
+        "properties": {
+          "sense_id": {
+            "type": "string"
+          },
+          "sense_order": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "part_of_speech": {
+            "type": "string"
+          },
+          "definitions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "language_tag": {
+                  "type": "string"
+                },
+                "content_origin": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "translations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "target_language": {
+                  "type": "string"
+                },
+                "content_origin": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "examples": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "content_origin": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "usage_labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "LexicalEntryData": {
+        "type": "object",
+        "required": [
+          "entry_id",
+          "language_tag",
+          "lemma",
+          "senses"
+        ],
+        "properties": {
+          "entry_id": {
+            "type": "string"
+          },
+          "language_tag": {
+            "type": "string"
+          },
+          "lemma": {
+            "type": "string"
+          },
+          "senses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LexicalSense"
+            }
+          },
+          "provenance": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source_name": {
+                  "type": "string"
+                },
+                "license_display": {
+                  "type": "string"
+                },
+                "review_state": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "LexicalEntryResponse": {
+        "$ref": "#/components/schemas/Envelope"
+      },
+      "InterpretationRequest": {
+        "type": "object",
+        "required": [
+          "query",
+          "context",
+          "language_tag"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "context": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000
+          },
+          "language_tag": {
+            "type": "string"
+          },
+          "explanation_language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "fa",
+              "both"
+            ],
+            "default": "both"
+          },
+          "learner_level": {
+            "type": "string",
+            "enum": [
+              "A1",
+              "A2",
+              "B1",
+              "B2",
+              "C1",
+              "C2"
+            ]
+          },
+          "task": {
+            "type": "string",
+            "enum": [
+              "meaning",
+              "usage",
+              "grammar"
+            ],
+            "default": "meaning"
+          },
+          "max_alternatives": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5,
+            "default": 3
+          }
+        },
+        "additionalProperties": false
+      },
+      "InterpretationData": {
+        "type": "object",
+        "required": [
+          "outcome",
+          "alternatives",
+          "evidence"
+        ],
+        "properties": {
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "resolved",
+              "ambiguous",
+              "insufficient_context",
+              "out_of_coverage"
+            ]
+          },
+          "selected_sense": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "sense_id": {
+                "type": "string"
+              },
+              "rank": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "sense_id",
+              "rank"
+            ],
+            "additionalProperties": false
+          },
+          "alternatives": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "sense_id",
+                "rank"
+              ],
+              "properties": {
+                "sense_id": {
+                  "type": "string"
+                },
+                "rank": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "kind",
+                "text"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "context_clue",
+                    "syntax",
+                    "discourse",
+                    "lexical_record"
+                  ]
+                },
+                "text": {
+                  "type": "string"
+                },
+                "source_id": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "confidence": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "explanation": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "language": {
+                "type": "string"
+              },
+              "content_origin": {
+                "type": "string",
+                "enum": [
+                  "ai_generated",
+                  "human_authored",
+                  "human_reviewed"
+                ]
+              }
+            },
+            "required": [
+              "text",
+              "language",
+              "content_origin"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "InterpretationResponse": {
+        "$ref": "#/components/schemas/Envelope"
+      },
+      "HealthResponse": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "degraded",
+              "unavailable"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "Invalid request",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "PayloadTooLarge": {
+        "description": "Request exceeds configured size limit",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "RateLimited": {
+        "description": "Rate limit exceeded",
+        "headers": {
+          "Retry-After": {
+            "schema": {
+              "type": "integer"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "Resource not found",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "Unavailable": {
+        "description": "Required dependency unavailable",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "Timeout": {
+        "description": "Request deadline exceeded",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "InternalError": {
+        "description": "Unexpected server error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-contract-invariants": [
+    "Public API is versioned under /v1.",
+    "Suggestions are never mislabeled as exact matches.",
+    "Contextual interpretation supports resolved, ambiguous, insufficient_context, and out_of_coverage.",
+    "Public response does not expose hidden reasoning traces, provider secrets, raw prompts, or infrastructure details.",
+    "Lexical IDs are stable opaque identifiers.",
+    "Learner identity and authorization are verified server-side.",
+    "Raw context is not retained in routine logs by default.",
+    "This specification is not an implementation or deployment claim."
+  ]
+}
