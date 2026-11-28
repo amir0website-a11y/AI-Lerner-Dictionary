@@ -239,3 +239,20 @@ This logical model directly addresses:
 **Stage 006 result:** COMPLETE — logical data model and machine-readable contract structurally verified.
 
 **Scope limitation:** This is a logical design, not a deployed database schema. No DBMS was selected, no migrations were executed, no production records were imported, and no query performance benchmark was run.
+
+
+## 12. Final structural verification record
+
+The committed Markdown model and machine-readable contract were fetched back from GitHub. The JSON parsed successfully. Automated checks confirmed 18 unique entity names, a primary key and required-field declaration for each entity, resolvable declared foreign-key targets, the required lexical/provenance/revision entities, separation of canonical and derived/learner/inference/evaluation domains, and traceability to the data and lexical requirements.
+
+- [x] Markdown and JSON artifacts fetched back.
+- [x] JSON parsed successfully.
+- [x] Entity names are unique; all 18 entities declare a primary key.
+- [x] All declared foreign-key targets resolve to declared entities.
+- [x] Required lexical, source/license, provenance, import, and revision entities are present.
+- [x] Provenance/license and generated-content constraints are present.
+- [x] Requirement traceability is present.
+- [x] Physical database vendor remains unselected.
+- [x] README links verified.
+
+**Final structural verification:** PASS.
