@@ -134,14 +134,14 @@ These scenarios extend, and do not replace, T-001 through T-030 in the original 
 ## 10. Stage 009 acceptance checklist
 
 - [x] Preserve all original requirement and test IDs.
-- [ ] Define language, variety, script, morphology, construction, and coverage requirements.
-- [ ] Define concept identity, typed semantic relations, evidence, and conflict handling.
-- [ ] Define model versioning, data lineage, training/evaluation separation, release, and rollback requirements.
-- [ ] Define AI-to-AI package schemas, provenance, permissions, integrity, privacy, adapters, and recipient acceptance.
-- [ ] Add expanded test scenarios with stable IDs and expected outcomes.
-- [ ] Verify all new IDs are unique and all test requirement references resolve.
-- [ ] Verify no requirement implies that a runtime, trained model, multilingual corpus, or recipient integration already exists.
-- [ ] Link this extension from the master charter and README.
-- [ ] Fetch committed artifacts back from GitHub and verify the final ledger.
+- [x] Define language, variety, script, morphology, construction, and coverage requirements.
+- [x] Define concept identity, typed semantic relations, evidence, and conflict handling.
+- [x] Define model versioning, data lineage, training/evaluation separation, release, and rollback requirements.
+- [x] Define AI-to-AI package schemas, provenance, permissions, integrity, privacy, adapters, and recipient acceptance.
+- [x] Add expanded test scenarios with stable IDs and expected outcomes.
+- [x] Verify all new IDs are unique and all test requirement references resolve.
+- [x] Verify no requirement implies that a runtime, trained model, multilingual corpus, or recipient integration already exists.
+- [x] Link this extension from the master charter and README.
+- [x] Fetch committed artifacts back from GitHub and verify the final ledger.
 
 **Scope limitation:** This stage expands and formalizes requirements only. It does not implement an ontology, database migration, corpus, model registry, training pipeline, package exporter/importer, external-AI adapter, or executable test runner.
