@@ -168,9 +168,10 @@ The following baseline decisions are adopted for planning and may be superseded 
 | 002 | Requirements and acceptance-test catalogue | COMPLETE | 74 requirement IDs, 30 initial acceptance tests; committed and read-back verified |
 | 003 | AI-first system architecture and technical boundaries | COMPLETE | Architecture specification and machine-readable contract; 25 requirement links and final read-back checks passed |
 | 004 | Repository baseline audit and development-foundation inventory | COMPLETE | Recursive tree, branch/repo metadata, README, missing runtime/tooling inventory, JSON baseline, and read-back verified |
+| 005 | Technology selection criteria and decision framework | COMPLETE | Weighted 100-point rubric, mandatory gates, nine decision areas, AI-specific evidence protocol, JSON validation, and GitHub read-back verified |
 
-**Verified completed stages:** 4 / 1,000  
-**Current stage:** 005 (NOT STARTED)
+**Verified completed stages:** 5 / 1,000  
+**Current stage:** 006 (NOT STARTED)
 
 ## 13. Stage 001 acceptance checklist
 
@@ -248,3 +249,27 @@ Stage 001 is **COMPLETE**: the file was committed to `main`, fetched back from G
 **README commit:** `9705cf8a6ea02224533b11100ed557ebfe0b874c`
 
 **Scope limitation:** The repository has no executable application, dependency manifest, test suite, or CI workflow yet. Stage 004 therefore verified repository structure and audit artifacts; it did not claim runtime tests, dependency vulnerability scans, or model execution.
+
+
+## 17. Stage 005 acceptance record
+
+- [x] Define weighted technology-selection criteria totaling 100.
+- [x] Define a 1–5 score scale and explicit UNSCORED state.
+- [x] Define mandatory rejection gates that override weighted scoring.
+- [x] Separate client, backend, database, lexical search, vector retrieval, inference, jobs, hosting, and CI decisions.
+- [x] Define a reproducible evidence protocol for candidate comparisons.
+- [x] Include task-specific AI evaluation dimensions.
+- [x] Create a machine-readable rubric and decision register.
+- [x] Keep all technology choices OPEN or DEFERRED; make no unsupported selection.
+- [x] Commit framework, rubric, and README links.
+- [x] Fetch artifacts back from GitHub and verify content.
+- [x] Validate JSON, score weights, IDs, gates, and README links.
+- [x] Update the ledger only after verification passed.
+
+**Stage 005 result:** COMPLETE — technology decision framework documented and structurally verified.  
+**Framework:** `docs/decisions/TECHNOLOGY_SELECTION_FRAMEWORK.md`  
+**Machine-readable rubric:** `docs/decisions/technology-selection-rubric.json`  
+**Framework verification commit:** `e1200a9e990dca3279b0af56e51d4c1419d31a5c`  
+**Rubric verification commit:** `0313a33fe44b5fdc4a74004915e859e54543bcd0`
+
+**Scope limitation:** No technologies, models, databases, or providers were benchmarked or selected in this stage. The next stage must gather evidence for a bounded technology decision.
