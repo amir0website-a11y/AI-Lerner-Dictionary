@@ -3,25 +3,30 @@
 **Project:** AI Learner Dictionary  
 **Repository:** `amir0website-a11y/AI-Lerner-Dictionary`  
 **Default branch:** `main`  
-**Document status:** Stage 001 complete — committed and verified on GitHub  
+**Document status:** 2,000-stage roadmap adopted; seven legacy foundation deliverables preserved; alignment review committed  
 **Last updated:** 2026-11-28
 
 ## 1. Product vision
 
-Build a trustworthy AI-powered English-learning dictionary that helps learners understand words and expressions in context, learn their meanings, and steadily improve their English. It should combine a curated lexical knowledge base with language-understanding models and an adaptive learner experience.
+Build a commercially usable **AI language-knowledge and learning engine**. The dictionary is a core interface over a broader system that represents lexical, grammatical, semantic, conceptual, and contextual language knowledge; interprets words, expressions, sentences, and passages; teaches language; and exposes portable knowledge to compatible external AI systems.
 
-The product must prefer correctness, transparent uncertainty, and useful teaching over confident-sounding but unsupported answers.
+The initial product path gives strong support to English learning with Persian explanations and cross-lingual mapping, while the underlying architecture must be extensible to additional languages. Neural language understanding is a core capability, grounded by structured knowledge, retrieval, evidence validation, and calibrated uncertainty.
+
+The product must support controlled AI-to-AI knowledge exchange through versioned APIs, structured knowledge packages, and adapters. Such exchange is not automatically model-weight training: retrieval, package consumption, adapter integration, and fine-tuning are separate mechanisms that require compatibility, permission, privacy, and evaluation evidence.
+
+Correctness, provenance, transparent uncertainty, measurable teaching quality, reproducibility, and honest status reporting take priority over confident-sounding unsupported answers.
 
 ## 2. Intended users and learning range
 
-- Primary users: people learning English as an additional language.
-- Learning range: CEFR A1 through C2, with the ability to adapt explanations and exercises to a learner's demonstrated level.
-- Explanations may be presented in English, Persian, or both, according to the selected learning language and task.
-- The product must not assume that every learner has the same first language, proficiency, goals, or learning pace.
+- Primary users: language learners and developers/AI systems that consume licensed, versioned language knowledge.
+- Initial learning path: English learning with Persian explanations and translation support; additional languages are added through explicit coverage and evaluation plans.
+- Learner-facing explanations may be adapted to CEFR A1–C2 where that framework is appropriate.
+- External AI consumers receive only documented, permissioned knowledge interfaces/packages; learner profiles and private learner data are excluded by default.
+- The product must not assume every learner, language, dialect, or recipient model has the same needs or capabilities.
 
 ## 3. Product scope
 
-The long-term product may include the following capabilities. Listing a capability here defines direction, not a claim that it has already been implemented.
+The long-term product includes the following target capabilities. Listing a capability defines direction, not a claim that it has already been implemented.
 
 ### 3.1 Lexical dictionary
 - Search exact words, inflected forms, common spelling variants, and supported partial queries.
@@ -116,7 +121,7 @@ Metrics and release thresholds must be defined from a documented baseline in the
 
 ## 9. Delivery protocol: one stage at a time
 
-The project is organized into 1,000 numbered stages to make progress auditable. This is a planning framework, not a claim that 1,000 stages have already been implemented or that every stage has equal size.
+The project is organized into **2,000 numbered stages** to make progress auditable. The former 1,000-stage roadmap is superseded. The seven previously completed foundation deliverables are preserved as historical work and mapped to the expanded objective in docs/roadmap/2000_STAGE_PRODUCT_ALIGNMENT.md. This is a planning framework, not a claim that 2,000 stages or product capabilities have already been implemented.
 
 For each stage:
 1. Inspect the current repository state and relevant existing implementation.
@@ -131,24 +136,34 @@ For each stage:
 
 If a test, permission, or verification step fails, keep the stage open and report the blocker. Do not silently skip it or advance to a dependent stage.
 
-## 10. High-level roadmap (1,000 stages)
+## 10. High-level roadmap (2,000 stages)
 
 | Stage range | Workstream |
 |---|---|
-| 001–050 | Project foundation, charter, repository audit, requirements, and delivery standards |
-| 051–150 | Lexical data model, source evaluation, licensing, normalization, and ingestion |
-| 151–250 | Dictionary search, entries, senses, forms, pronunciation, and lexical relations |
-| 251–350 | Context processing, word-sense disambiguation, idioms, and phrasal verbs |
-| 351–450 | Language intelligence, retrieval, model integration, and grounded generation |
-| 451–550 | Explanations, unknown-word handling, uncertainty, and evidence presentation |
-| 551–650 | Teaching workflows, CEFR adaptation, exercises, and feedback |
-| 651–750 | Learner model, progress tracking, review scheduling, and personalization controls |
-| 751–850 | Reading, listening, writing, speaking-related learning support, and assessment |
-| 851–930 | Evaluation datasets, quality assurance, safety, reliability, and regression testing |
-| 931–980 | Privacy, security, accessibility, observability, and operational readiness |
-| 981–1000 | Release validation, documentation, deployment, and post-release review |
+| 001–100 | Product foundation, requirements, scientific method, architecture, repository and delivery governance |
+| 101–200 | Linguistic scope, language inventory, linguistic ontology, concept taxonomy, and coverage policy |
+| 201–300 | Source discovery, licensing, corpus acquisition, provenance, and data-rights governance |
+| 301–400 | Data cleaning, normalization, deduplication, annotation, quality control, and ingestion |
+| 401–500 | Lexical knowledge: entries, senses, expressions, definitions, translations, examples, and relations |
+| 501–600 | Morphology, phonology, pronunciation, spelling variation, and language-specific forms |
+| 601–700 | Grammar, syntax, dependency/constituency structures, and compositional analysis |
+| 701–800 | Semantics, concepts, semantic relations, pragmatics, discourse, and cross-lingual alignment |
+| 801–900 | Sentence and passage understanding, contextual interpretation, ambiguity, and word-sense disambiguation |
+| 901–1000 | Neural model research, baselines, training data, training/adaptation pipelines, and model versioning |
+| 1001–1100 | Retrieval, knowledge grounding, evidence validation, hybrid reasoning, and controlled generation |
+| 1101–1200 | Teaching engine, explanations, curriculum, exercises, feedback, and learner adaptation |
+| 1201–1300 | Evaluation science, gold/challenge sets, human review, calibration, regression, and error analysis |
+| 1301–1400 | AI-to-AI knowledge exchange, knowledge packages, APIs, adapters, compatibility, and recipient-side evaluation |
+| 1401–1500 | Multilingual expansion, transfer learning research, language-specific evaluation, and coverage certification |
+| 1501–1600 | Application experience, developer platform, integrations, accessibility, and product workflows |
+| 1601–1700 | Security, privacy, safety, legal/compliance review, licensing enforcement, and governance |
+| 1701–1800 | Infrastructure, performance, reliability, observability, cost controls, backup, and recovery |
+| 1801–1900 | Commercial readiness, packaging, documentation, support, pricing research, and customer validation |
+| 1901–2000 | End-to-end acceptance, independent audits, release, deployment, monitoring, and iterative improvement |
 
-The roadmap is deliberately high-level. Each stage must receive its own scoped plan and acceptance criteria before implementation.
+The roadmap is a planning envelope, not a substitute for stage-level design. Every stage requires explicit scope, dependencies, deliverables, tests, acceptance criteria, and read-back evidence. The workstreams are cross-cutting where necessary; security, licensing, evaluation, and reproducibility apply throughout, not only in their named ranges.
+
+The seven original foundation deliverables remain completed historical work. Their gaps against the expanded objective are recorded in docs/roadmap/2000_STAGE_PRODUCT_ALIGNMENT.md; future stages must close those gaps explicitly.
 
 ## 11. Architecture decision records
 
@@ -172,8 +187,11 @@ The following baseline decisions are adopted for planning and may be superseded 
 | 006 | Logical lexical data model and storage design | COMPLETE | Vendor-neutral model with 18 entities, sense-level content, provenance/licensing, import lifecycle, typed relations, invariants, JSON validation, and GitHub read-back verified |
 | 007 | API and inter-module contract design | COMPLETE | Versioned public routes, internal module boundaries, typed outcomes/errors, OpenAPI 3.1 specification, 33 local reference checks, README links, and GitHub read-back verified |
 
-**Verified completed stages:** 7 / 1,000  
-**Current stage:** 008 (NOT STARTED)
+**Verified legacy foundation deliverables:** 7 (completed under the former 1,000-stage plan)  
+**Current roadmap:** 2,000 numbered stages  
+**Legacy foundation milestones retained:** 7 / 2,000  
+**Current next numbered stage:** 008 (NOT STARTED)  
+**Important:** the seven completed items are documentation/design milestones; the expanded product runtime, trained model, validated multilingual corpus, and external-AI knowledge transfer are not yet evidenced.
 
 ## 13. Stage 001 acceptance checklist
 
@@ -321,3 +339,14 @@ Stage 001 is **COMPLETE**: the file was committed to `main`, fetched back from G
 **OpenAPI verification commit:** `49971c4b0a00ea19ee4c761f467c0f57c7aff472`
 
 **Scope limitation:** No API server, executable endpoint, authentication integration, contract-test runner, or runtime behavior was implemented or tested in this stage. The OpenAPI server URL is a placeholder and must be replaced during deployment.
+
+## 19. 2,000-stage alignment record
+
+A one-time, non-numbered alignment review was completed on 2026-11-28 to reconcile the original seven foundation deliverables with the expanded product objective: a commercial AI language-knowledge engine with multilingual representation, contextual sentence understanding, neural learning/evaluation, teaching, and controlled AI-to-AI knowledge exchange.
+
+- Alignment report: docs/roadmap/2000_STAGE_PRODUCT_ALIGNMENT.md
+- Machine-readable mapping: docs/roadmap/2000_stage_alignment.json
+- Review scope: all seven legacy stages and their governing artifacts.
+- Outcome: the former roadmap is superseded by the 2,000-stage workstream plan; the seven original commits remain valid historical foundation evidence; capability gaps are assigned to explicit follow-up work.
+- Accounting: this alignment review is not numbered and does not increment the product-stage counter. Stage 008 remains the next numbered stage.
+- Implementation truth: no runtime, trained model, large-scale corpus, or successful external-AI knowledge transfer is claimed by this alignment update.
