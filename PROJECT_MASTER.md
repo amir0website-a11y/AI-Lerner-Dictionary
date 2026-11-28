@@ -167,9 +167,10 @@ The following baseline decisions are adopted for planning and may be superseded 
 | 001 | Project charter and delivery protocol | COMPLETE | Committed to `main`, fetched back, and all acceptance checks passed |
 | 002 | Requirements and acceptance-test catalogue | COMPLETE | 74 requirement IDs, 30 initial acceptance tests; committed and read-back verified |
 | 003 | AI-first system architecture and technical boundaries | COMPLETE | Architecture specification and machine-readable contract; 25 requirement links and final read-back checks passed |
+| 004 | Repository baseline audit and development-foundation inventory | COMPLETE | Recursive tree, branch/repo metadata, README, missing runtime/tooling inventory, JSON baseline, and read-back verified |
 
-**Verified completed stages:** 3 / 1,000  
-**Current stage:** 004 (NOT STARTED)
+**Verified completed stages:** 4 / 1,000  
+**Current stage:** 005 (NOT STARTED)
 
 ## 13. Stage 001 acceptance checklist
 
@@ -221,3 +222,29 @@ Stage 001 is **COMPLETE**: the file was committed to `main`, fetched back from G
 **Machine-readable contract commit:** `498ed04448a8b846afd25378ca7dae9813444050`
 
 **Scope limitation:** Stage 003 validates architecture design artifacts, not a running AI implementation. The repository has no application source code yet. Model selection and executable prototypes remain future work and must be evaluated in their own stages.
+
+
+## 16. Stage 004 acceptance record
+
+- [x] Confirm repository identity, visibility, default branch, and connector permissions.
+- [x] Inspect the complete recursive tree for `main`.
+- [x] Inspect README contents and replace the placeholder with an accurate project overview.
+- [x] Inspect branch inventory and branch-protection state.
+- [x] Check for application source, tests, CI workflows, dependency manifests, lockfiles, ignore rules, license, and governance files.
+- [x] Record repository facts separately from future recommendations.
+- [x] Create the human-readable repository baseline audit.
+- [x] Create and parse the machine-readable repository baseline inventory.
+- [x] Reconcile the inventory with the recursive Git tree and GitHub metadata.
+- [x] Commit the README and audit artifacts to `main`.
+- [x] Fetch the committed files again and verify their contents.
+- [x] Update this stage ledger only after all artifact checks passed.
+
+**Stage 004 result:** COMPLETE — repository inventory and documentation-baseline checks passed.  
+**Audit report:** `docs/repository/REPOSITORY_BASELINE_AUDIT.md`  
+**Machine-readable inventory:** `docs/repository/repository-baseline.json`  
+**README:** `README.md`  
+**Audit report commit:** `9fef3a616b78bd676934b1fba4e6b3c70fb97ff8`  
+**Machine-readable inventory commit:** `ff792e905355e9c956930680760fe3295d4ff857`  
+**README commit:** `9705cf8a6ea02224533b11100ed557ebfe0b874c`
+
+**Scope limitation:** The repository has no executable application, dependency manifest, test suite, or CI workflow yet. Stage 004 therefore verified repository structure and audit artifacts; it did not claim runtime tests, dependency vulnerability scans, or model execution.
