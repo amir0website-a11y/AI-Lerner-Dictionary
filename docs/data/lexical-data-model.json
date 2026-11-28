@@ -351,11 +351,14 @@
   ],
   "verification": {
     "entity_names_unique": true,
-    "primary_keys_defined": true,
-    "foreign_key_targets_declared": true,
-    "ownership_exclusive": true,
+    "all_18_entities_have_primary_keys": true,
+    "foreign_key_targets_resolve": true,
+    "required_lexical_entities_present": true,
     "provenance_and_license_gates_present": true,
     "learner_inference_evaluation_domains_separated": true,
+    "requirement_traceability_present": true,
+    "markdown_json_readback": true,
+    "json_parse": true,
     "database_vendor_unselected": true
   }
 }
