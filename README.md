@@ -6,7 +6,7 @@ The long-term system combines neural language understanding with a traceable lex
 
 ## Project status
 
-**Foundation phase — Stage 004 complete (4 / 1,000 stages).**
+**Foundation phase — Stage 007 complete (7 / 1,000 stages).**
 
 This repository currently contains project specifications, requirements, and architecture documents. It does **not** yet contain an executable application, deployed AI model, production lexical database, or runtime test suite. A capability described in the documents is a planned requirement, not an implemented feature.
 
@@ -52,3 +52,9 @@ No language, framework, database, model provider, or hosting platform has been s
 
 - [Logical lexical data model and storage design](docs/data/LOGICAL_LEXICAL_DATA_MODEL.md)
 - [Machine-readable lexical data contract](docs/data/lexical-data-model.json)
+
+
+## API contracts
+
+- [API and inter-module contract specification](docs/api/API_AND_INTERMODULE_CONTRACTS.md)
+- [OpenAPI 3.1 machine-readable specification](docs/api/openapi-v1.json)
