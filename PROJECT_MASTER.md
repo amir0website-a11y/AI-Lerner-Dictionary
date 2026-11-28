@@ -3,7 +3,7 @@
 **Project:** AI Learner Dictionary  
 **Repository:** `amir0website-a11y/AI-Lerner-Dictionary`  
 **Default branch:** `main`  
-**Document status:** 2,000-stage roadmap adopted; seven legacy foundation deliverables preserved; alignment review committed  
+**Document status:** 2,000-stage roadmap adopted; stages 001–008 verified; stage 009 not started  
 **Last updated:** 2026-11-28
 
 ## 1. Product vision
@@ -186,12 +186,13 @@ The following baseline decisions are adopted for planning and may be superseded 
 | 005 | Technology selection criteria and decision framework | COMPLETE | Weighted 100-point rubric, mandatory gates, nine decision areas, AI-specific evidence protocol, JSON validation, and GitHub read-back verified |
 | 006 | Logical lexical data model and storage design | COMPLETE | Vendor-neutral model with 18 entities, sense-level content, provenance/licensing, import lifecycle, typed relations, invariants, JSON validation, and GitHub read-back verified |
 | 007 | API and inter-module contract design | COMPLETE | Versioned public routes, internal module boundaries, typed outcomes/errors, OpenAPI 3.1 specification, 33 local reference checks, README links, and GitHub read-back verified |
+| 008 | Security architecture, authentication, authorization, and data protection design | COMPLETE | Vendor-neutral security/privacy architecture, 16-threat model, 36 controls, requirement traceability, JSON structural validation, and GitHub read-back verified |
 
-**Verified legacy foundation deliverables:** 7 (completed under the former 1,000-stage plan)  
+**Verified numbered stages completed:** 8 / 2,000  
+**Legacy foundation deliverables retained:** 7 (original stages 001–007, completed under the former 1,000-stage plan)  
 **Current roadmap:** 2,000 numbered stages  
-**Legacy foundation milestones retained:** 7 / 2,000  
-**Current next numbered stage:** 008 (NOT STARTED)  
-**Important:** the seven completed items are documentation/design milestones; the expanded product runtime, trained model, validated multilingual corpus, and external-AI knowledge transfer are not yet evidenced.
+**Current next numbered stage:** 009 (NOT STARTED)  
+**Important:** stages 001–008 are documentation/design milestones; the product runtime, trained model, validated multilingual corpus, and external-AI knowledge transfer are not yet evidenced.
 
 ## 13. Stage 001 acceptance checklist
 
@@ -350,3 +351,27 @@ A one-time, non-numbered alignment review was completed on 2026-11-28 to reconci
 - Outcome: the former roadmap is superseded by the 2,000-stage workstream plan; the seven original commits remain valid historical foundation evidence; capability gaps are assigned to explicit follow-up work.
 - Accounting: this alignment review is not numbered and does not increment the product-stage counter. Stage 008 remains the next numbered stage.
 - Implementation truth: no runtime, trained model, large-scale corpus, or successful external-AI knowledge transfer is claimed by this alignment update.
+
+## 20. Stage 008 acceptance record
+
+- [x] Define product assets, trust boundaries, and STRIDE-like threat scenarios.
+- [x] Classify public, internal, personal, and restricted data.
+- [x] Define authentication/session requirements and defer provider selection.
+- [x] Define deny-by-default authorization, server-derived identity, and tenant isolation.
+- [x] Define AI prompt-injection, output-validation, and deterministic tool-authorization controls.
+- [x] Define privacy minimization, consent, retention, deletion, and age-appropriate safeguards.
+- [x] Define encryption, key management, secrets, logging, rate limiting, supply-chain, incident, and recovery controls.
+- [x] Define AI-to-AI export boundaries, signed/versioned knowledge packages, recipient authorization, and recipient-side validation.
+- [x] Record conditional Supabase implementation guardrails without modifying an unrelated Supabase project.
+- [x] Map controls to existing requirement IDs.
+- [x] Validate 16 unique threats, 36 unique controls, all threat-to-control references, requirement references, and machine-readable JSON.
+- [x] Commit both artifacts to GitHub and fetch them back for read-back verification.
+- [x] Update README and this stage ledger only after artifact checks passed.
+
+**Stage 008 result:** COMPLETE — security and privacy design artifacts passed structural and repository read-back checks.
+
+- Security architecture: `docs/security/SECURITY_AND_PRIVACY_ARCHITECTURE.md`
+- Machine-readable threat model: `docs/security/security-threat-model.json`
+- Scope limitation: no authentication provider, production database, RLS policy, encryption deployment, secrets manager, rate limiter, monitoring system, deletion worker, backup process, or runtime security test was implemented or deployed. No Supabase project was modified.
+- Next numbered stage: 009 (NOT STARTED).
+
