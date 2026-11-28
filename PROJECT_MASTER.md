@@ -166,9 +166,10 @@ The following baseline decisions are adopted for planning and may be superseded 
 |---|---|---|---|
 | 001 | Project charter and delivery protocol | COMPLETE | Committed to `main`, fetched back, and all acceptance checks passed |
 | 002 | Requirements and acceptance-test catalogue | COMPLETE | 74 requirement IDs, 30 initial acceptance tests; committed and read-back verified |
+| 003 | AI-first system architecture and technical boundaries | COMPLETE | Architecture specification and machine-readable contract; 25 requirement links and final read-back checks passed |
 
-**Verified completed stages:** 2 / 1,000  
-**Current stage:** 003 (NOT STARTED)
+**Verified completed stages:** 3 / 1,000  
+**Current stage:** 004 (NOT STARTED)
 
 ## 13. Stage 001 acceptance checklist
 
@@ -197,3 +198,26 @@ Stage 001 is **COMPLETE**: the file was committed to `main`, fetched back from G
 **Stage 002 result:** COMPLETE.  
 **Evidence:** `docs/requirements/REQUIREMENTS_AND_ACCEPTANCE_TESTS.md`  
 **Requirements document commit:** `3add4f5d13bc6d8bbbd9818c697547578580fdf3`
+
+
+## 15. Stage 003 acceptance record
+
+- [x] Inspect repository state and confirm that no application source code or runtime exists yet.
+- [x] Define the AI-first hybrid neural/retrieval architecture and component boundaries.
+- [x] Separate lexical, learner, inference, evaluation, and operations data domains.
+- [x] Define the contextual AI request pipeline and explicit uncertainty/failure outcomes.
+- [x] Define model gateway, model selection gates, data governance, security, privacy, and observability boundaries.
+- [x] Add machine-readable architecture contract.
+- [x] Parse the JSON contract and verify required modules, data domains, pipeline ordering, outcome states, and invariants.
+- [x] Verify 25 requirement references against the requirements catalogue.
+- [x] Commit both architecture artifacts to `main`.
+- [x] Fetch both files back from GitHub and rerun the final consistency checks.
+- [x] Record the stage result only after all artifact checks passed.
+
+**Stage 003 result:** COMPLETE — architecture artifacts and consistency checks passed.  
+**Architecture specification:** `docs/architecture/SYSTEM_ARCHITECTURE.md`  
+**Machine-readable contract:** `docs/architecture/architecture-contract.json`  
+**Architecture specification commit:** `3511343263d1ccc78fed4014891d4ef08db755c3`  
+**Machine-readable contract commit:** `498ed04448a8b846afd25378ca7dae9813444050`
+
+**Scope limitation:** Stage 003 validates architecture design artifacts, not a running AI implementation. The repository has no application source code yet. Model selection and executable prototypes remain future work and must be evaluated in their own stages.
