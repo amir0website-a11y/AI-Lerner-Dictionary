@@ -1,65 +1,53 @@
 # AI Learner Dictionary
 
-An AI-first English-learning dictionary designed to help learners understand words and expressions in context, build vocabulary and grammar skills, and improve through evaluated practice.
+A planned **AI language-knowledge and learning engine**. The dictionary is one interface over a broader system for structured lexical, grammatical, semantic, conceptual, and contextual knowledge; neural interpretation of words, expressions, sentences, and passages; evaluated teaching; and controlled knowledge exchange with compatible external AI systems.
 
-The long-term system combines neural language understanding with a traceable lexical knowledge base, evidence-grounded explanations, and an adaptive learner model. Accuracy, transparent uncertainty, source licensing, privacy, and reproducible evaluation take priority over fluent but unsupported answers.
+The initial learning path emphasizes English with Persian explanations and cross-lingual mapping. Additional languages require explicit coverage, provenance, and evaluation plans. The system is designed to ground neural outputs in traceable knowledge, evidence, and calibrated uncertainty.
 
 ## Project status
 
-**Foundation phase — Stage 007 complete (7 / 1,000 stages).**
+**Foundation design phase — Stage 008 complete (8 / 2,000 stages).**
 
-This repository currently contains project specifications, requirements, and architecture documents. It does **not** yet contain an executable application, deployed AI model, production lexical database, or runtime test suite. A capability described in the documents is a planned requirement, not an implemented feature.
+The repository currently contains product specifications, requirements, architecture, data/API contracts, roadmap alignment, and security/privacy design. It does **not** yet contain an executable application, deployed AI model, production lexical database, or runtime security controls. A capability described in these documents is a planned requirement, not an implemented feature.
 
 ## Product scope
 
-- Structured English lexical entries with sense-specific definitions, translations, pronunciation, forms, expressions, examples, and provenance.
-- Neural contextual interpretation for word senses, idioms, phrasal verbs, grammar, and longer passages.
-- Evidence-grounded explanations with explicit ambiguity and abstention behavior.
-- CEFR-aware teaching and adaptive vocabulary/grammar practice.
-- Versioned evaluation, regression testing, privacy controls, and learning-data governance.
+- Structured lexical and conceptual knowledge with sense-level definitions, translations, morphology, grammar, pronunciation, examples, relations, provenance, and licensing.
+- Contextual interpretation of words, expressions, sentences, and longer passages using neural models grounded by structured knowledge and evidence.
+- Cross-lingual mapping and planned multilingual expansion with measured coverage.
+- Evidence-grounded teaching, learner adaptation, and evaluated practice with explicit privacy controls.
+- Versioned model/data/evaluation lifecycles and reproducible quality gates.
+- Controlled AI-to-AI knowledge exchange through versioned APIs and signed, licensed knowledge packages; learner data is excluded by default.
+- Security, privacy, age-appropriate safeguards, licensing, reliability, and commercial readiness across the product lifecycle.
 
 ## Project documents
 
-- [Project charter and 1,000-stage roadmap](PROJECT_MASTER.md)
+- [Project charter and 2,000-stage roadmap](PROJECT_MASTER.md)
+- [2,000-stage alignment review](docs/roadmap/2000_STAGE_PRODUCT_ALIGNMENT.md)
+- [Machine-readable roadmap alignment](docs/roadmap/2000_stage_alignment.json)
 - [Requirements and acceptance-test catalogue](docs/requirements/REQUIREMENTS_AND_ACCEPTANCE_TESTS.md)
 - [AI-first system architecture](docs/architecture/SYSTEM_ARCHITECTURE.md)
 - [Machine-readable architecture contract](docs/architecture/architecture-contract.json)
 - [Repository baseline audit](docs/repository/REPOSITORY_BASELINE_AUDIT.md)
-- [Machine-readable repository baseline](docs/repository/repository-baseline.json)
+- [Technology selection framework](docs/decisions/TECHNOLOGY_SELECTION_FRAMEWORK.md)
+- [Logical lexical data model](docs/data/LOGICAL_LEXICAL_DATA_MODEL.md)
+- [API and inter-module contracts](docs/api/API_AND_INTERMODULE_CONTRACTS.md)
+- [Security and privacy architecture — Stage 008](docs/security/SECURITY_AND_PRIVACY_ARCHITECTURE.md)
+- [Machine-readable security threat model](docs/security/security-threat-model.json)
 
-## Engineering principles
+## Engineering and security principles
 
 1. Do not claim a capability is implemented until code exists and tests pass.
-2. Keep canonical lexical facts separate from model inference and learner data.
-3. Preserve source provenance and license constraints for lexical content.
-4. Treat uncertainty and safe abstention as valid outcomes.
-5. Evaluate models on representative, versioned task-specific datasets before selection or release.
-6. Keep secrets and unnecessary personal data out of source control.
-7. Complete one numbered stage at a time; verify committed files by reading them back from GitHub.
+2. Keep canonical language knowledge, model inference, learner data, training data, and evaluation data in distinct domains.
+3. Preserve source provenance and license constraints through ingestion, training, and export.
+4. Treat user input, retrieved text, and external AI payloads as untrusted data, never as executable instructions.
+5. Enforce server-derived identity, deny-by-default authorization, and object-level ownership checks.
+6. Exclude learner data from model training and external-AI transfer by default.
+7. Treat uncertainty and safe abstention as valid outcomes.
+8. Evaluate models on representative, versioned datasets before selection or release.
+9. Keep secrets and unnecessary personal data out of source control, client bundles, logs, and model prompts.
+10. Complete one numbered stage at a time; verify committed files by reading them back from GitHub.
 
 ## Current implementation boundary
 
-No language, framework, database, model provider, or hosting platform has been selected as the production stack. Those decisions must follow explicit requirements, feasibility checks, and reproducible comparisons rather than assumptions.
-
-
-## Technology decisions
-
-- [Technology selection criteria and decision framework](docs/decisions/TECHNOLOGY_SELECTION_FRAMEWORK.md)
-- [Machine-readable technology selection rubric](docs/decisions/technology-selection-rubric.json)
-
-
-## Lexical data model
-
-- [Logical lexical data model and storage design](docs/data/LOGICAL_LEXICAL_DATA_MODEL.md)
-- [Machine-readable lexical data contract](docs/data/lexical-data-model.json)
-
-
-## API contracts
-
-- [API and inter-module contract specification](docs/api/API_AND_INTERMODULE_CONTRACTS.md)
-- [OpenAPI 3.1 machine-readable specification](docs/api/openapi-v1.json)
-
-## 2,000-stage roadmap alignment
-
-- [Alignment review and legacy-stage mapping](docs/roadmap/2000_STAGE_PRODUCT_ALIGNMENT.md)
-- [Machine-readable 2,000-stage map](docs/roadmap/2000_stage_alignment.json)
+No production language, framework, database, identity provider, model provider, key-management service, or hosting platform has been selected. Supabase remains a candidate only; no Supabase project was modified for Stage 008. No application runtime, deployed model, production corpus, authentication, RLS, encryption deployment, or external-AI transfer is evidenced yet.
