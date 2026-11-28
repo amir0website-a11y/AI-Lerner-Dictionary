@@ -3,7 +3,7 @@
 **Project:** AI Learner Dictionary  
 **Repository:** `amir0website-a11y/AI-Lerner-Dictionary`  
 **Default branch:** `main`  
-**Document status:** Baseline charter — Stage 001 in progress until verified in GitHub  
+**Document status:** Stage 001 complete — committed and verified on GitHub  
 **Last updated:** 2026-11-28
 
 ## 1. Product vision
@@ -164,11 +164,11 @@ The following baseline decisions are adopted for planning and may be superseded 
 
 | Stage | Name | Status | Evidence / exit condition |
 |---|---|---|---|
-| 001 | Project charter and delivery protocol | IN PROGRESS | This file committed to `main`, fetched back, and checked against the acceptance checklist |
+| 001 | Project charter and delivery protocol | COMPLETE | Committed to `main`, fetched back, and all acceptance checks passed |
 | 002 | Requirements and acceptance-test catalogue | NOT STARTED | Separate approved requirements artifact and traceable test cases |
 
-**Verified completed stages:** 0 / 1,000  
-**Current stage:** 001
+**Verified completed stages:** 1 / 1,000  
+**Current stage:** 002 (NOT STARTED)
 
 ## 13. Stage 001 acceptance checklist
 
@@ -176,8 +176,8 @@ The following baseline decisions are adopted for planning and may be superseded 
 - [x] Confirm default branch and connector-reported push permission.
 - [x] Inspect the current README baseline.
 - [x] Confirm that `PROJECT_MASTER.md` does not already exist on `main`.
-- [ ] Create and commit this charter to `main`.
-- [ ] Fetch the committed file from GitHub and verify its content.
-- [ ] Confirm the resulting commit SHA and final stage status.
+- [x] Create and commit this charter to `main`.
+- [x] Fetch the committed file from GitHub and verify its content.
+- [x] Confirm the resulting commit SHA and final stage status.
 
-Stage 001 must remain **IN PROGRESS** until all checklist items pass. Stage 002 must not begin before then.
+Stage 001 is **COMPLETE**: the file was committed to `main`, fetched back from GitHub, and its title, roadmap, stage ledger, acceptance checklist, and stage count were verified. Stage 002 remains **NOT STARTED**.
