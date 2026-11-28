@@ -72,7 +72,12 @@
     "source_absence_confirmed": true,
     "test_absence_confirmed": true,
     "ci_absence_confirmed": true,
-    "manifest_absence_confirmed": true
+    "manifest_absence_confirmed": true,
+    "github_readback": true,
+    "json_parse": true,
+    "inventory_reconciled_with_recursive_tree": true,
+    "branch_metadata_cross_checked": true,
+    "readme_readback": true
   },
   "limitations": [
     "No application code existed to execute.",
