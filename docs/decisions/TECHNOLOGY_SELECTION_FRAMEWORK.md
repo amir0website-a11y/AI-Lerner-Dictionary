@@ -151,3 +151,18 @@ No candidate is selected in this register. OPEN means evidence collection and de
 **Stage 005 result:** COMPLETE — technology decision framework documented and structurally verified.
 
 **Scope limitation:** No candidate technologies, models, databases, or providers were benchmarked or selected in this stage. The next stage must gather evidence for a bounded technology decision rather than treating this rubric as a selection result.
+
+
+## 10. Final verification record
+
+The committed decision framework, JSON rubric, and README links were fetched back from GitHub. The JSON parsed successfully. Automated structural checks confirmed that the criterion weights total exactly 100 in both representations, the score range is 1–5, all nine decision areas have unique IDs and remain OPEN or DEFERRED, the mandatory gates and AI-specific evaluation dimensions are present, and no candidate selection or benchmark is claimed.
+
+- [x] Markdown framework fetched back.
+- [x] JSON rubric fetched back and parsed.
+- [x] Weighted criteria total exactly 100 in Markdown and JSON.
+- [x] Decision IDs are unique and all statuses remain OPEN or DEFERRED.
+- [x] Mandatory rejection gates and AI evaluation dimensions are present.
+- [x] README links point to both committed decision artifacts.
+- [x] Master ledger left unchanged until these checks passed.
+
+**Final structural verification:** PASS.
