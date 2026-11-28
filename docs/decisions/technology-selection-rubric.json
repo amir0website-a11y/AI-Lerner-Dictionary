@@ -1,0 +1,144 @@
+{
+  "schema_version": "1.0.0",
+  "project": "AI Learner Dictionary",
+  "stage": 5,
+  "status": "decision_framework_verified_no_stack_selected",
+  "scoring": {
+    "minimum": 1,
+    "maximum": 5,
+    "unknown": "UNSCORED",
+    "formula": "sum(weight * score / 5)",
+    "maximum_total": 100
+  },
+  "criteria": [
+    {
+      "id": "product_requirements_fit",
+      "weight": 20
+    },
+    {
+      "id": "ai_model_interoperability",
+      "weight": 15
+    },
+    {
+      "id": "data_integrity_query_capability",
+      "weight": 12
+    },
+    {
+      "id": "privacy_security",
+      "weight": 12
+    },
+    {
+      "id": "performance_reliability",
+      "weight": 10
+    },
+    {
+      "id": "maintainability_testability",
+      "weight": 8
+    },
+    {
+      "id": "total_lifecycle_cost",
+      "weight": 8
+    },
+    {
+      "id": "deployment_portability",
+      "weight": 7
+    },
+    {
+      "id": "ecosystem_documentation",
+      "weight": 5
+    },
+    {
+      "id": "accessibility_internationalization",
+      "weight": 3
+    }
+  ],
+  "mandatory_gates": [
+    "legal_terms_and_data_license_compliance",
+    "privacy_retention_deletion_and_access_control",
+    "secret_management",
+    "separation_of_lexical_facts_and_model_inference",
+    "reproducible_model_prompt_dataset_and_evaluation_versions",
+    "safe_failure_and_abstention",
+    "data_export_backup_and_recovery",
+    "data_minimization"
+  ],
+  "decision_areas": [
+    {
+      "id": "TECH-001",
+      "area": "client_framework",
+      "status": "OPEN"
+    },
+    {
+      "id": "TECH-002",
+      "area": "api_backend_runtime",
+      "status": "OPEN"
+    },
+    {
+      "id": "TECH-003",
+      "area": "primary_database",
+      "status": "OPEN"
+    },
+    {
+      "id": "TECH-004",
+      "area": "lexical_search",
+      "status": "OPEN"
+    },
+    {
+      "id": "TECH-005",
+      "area": "vector_retrieval",
+      "status": "DEFERRED",
+      "trigger": "Measured retrieval gap not adequately solved by lexical/full-text search"
+    },
+    {
+      "id": "TECH-006",
+      "area": "model_inference_provider_runtime",
+      "status": "OPEN"
+    },
+    {
+      "id": "TECH-007",
+      "area": "background_jobs",
+      "status": "DEFERRED",
+      "trigger": "Demonstrated asynchronous workload and retry/failure requirements"
+    },
+    {
+      "id": "TECH-008",
+      "area": "hosting_operations",
+      "status": "OPEN"
+    },
+    {
+      "id": "TECH-009",
+      "area": "ci_test_tooling",
+      "status": "OPEN"
+    }
+  ],
+  "ai_evaluation_dimensions": [
+    "contextual_word_sense_disambiguation",
+    "idioms_and_phrasal_verbs",
+    "english_input_persian_explanations",
+    "grammar_explanations_cefr_levels",
+    "ambiguity_and_context_requests",
+    "out_of_coverage_abstention",
+    "evidence_consistency",
+    "spelling_inflection_and_long_context_robustness",
+    "educational_usefulness",
+    "privacy_retention_and_provider_data_use"
+  ],
+  "evidence_protocol": [
+    "write_decision_brief",
+    "select_comparable_candidates_and_no_dependency_option",
+    "record_versions_and_review_date",
+    "define_representative_tests_before_measurement",
+    "control_dataset_configuration_hardware_or_tier_and_concurrency",
+    "measure_quality_latency_and_cost_separately",
+    "record_raw_results_sample_sizes_failures_and_uncertainty",
+    "apply_mandatory_gates_before_weighted_score",
+    "document_tradeoffs_migration_and_reversibility",
+    "revisit_on_material_requirement_or_workload_change"
+  ],
+  "verification": {
+    "weights_sum_to_100": true,
+    "all_decisions_open_or_deferred": true,
+    "no_candidate_selected": true,
+    "no_benchmark_claimed": true
+  }
+}
