@@ -3,7 +3,7 @@
 **Project:** AI Learner Dictionary  
 **Repository:** `amir0website-a11y/AI-Lerner-Dictionary`  
 **Default branch:** `main`  
-**Document status:** 2,000-stage roadmap adopted; stages 001–008 verified; stage 009 not started  
+**Document status:** 2,000-stage roadmap adopted; stages 001–009 verified; stage 010 not started  
 **Last updated:** 2026-11-28
 
 ## 1. Product vision
@@ -186,13 +186,13 @@ The following baseline decisions are adopted for planning and may be superseded 
 | 005 | Technology selection criteria and decision framework | COMPLETE | Weighted 100-point rubric, mandatory gates, nine decision areas, AI-specific evidence protocol, JSON validation, and GitHub read-back verified |
 | 006 | Logical lexical data model and storage design | COMPLETE | Vendor-neutral model with 18 entities, sense-level content, provenance/licensing, import lifecycle, typed relations, invariants, JSON validation, and GitHub read-back verified |
 | 007 | API and inter-module contract design | COMPLETE | Versioned public routes, internal module boundaries, typed outcomes/errors, OpenAPI 3.1 specification, 33 local reference checks, README links, and GitHub read-back verified |
-| 008 | Security architecture, authentication, authorization, and data protection design | COMPLETE | Vendor-neutral security/privacy architecture, 16-threat model, 36 controls, requirement traceability, JSON structural validation, and GitHub read-back verified |
+| 008 | Security architecture, authentication, authorization, and data protection design | COMPLETE | Vendor-neutral security/privacy architecture, 16-threat model, 36 controls, requirement traceability, JSON structural validation, and GitHub read-back verified |\n| 009 | Expanded language, conceptual knowledge, model-lifecycle, and AI-interoperability requirements | COMPLETE | Additive requirements specification; 40 stable requirement IDs, 20 expanded acceptance scenarios, reference/uniqueness checks, and GitHub read-back verified |
 
-**Verified numbered stages completed:** 8 / 2,000  
+**Verified numbered stages completed:** 9 / 2,000  
 **Legacy foundation deliverables retained:** 7 (original stages 001–007, completed under the former 1,000-stage plan)  
 **Current roadmap:** 2,000 numbered stages  
-**Current next numbered stage:** 009 (NOT STARTED)  
-**Important:** stages 001–008 are documentation/design milestones; the product runtime, trained model, validated multilingual corpus, and external-AI knowledge transfer are not yet evidenced.
+**Current next numbered stage:** 010 (NOT STARTED)  
+**Important:** stages 001–009 are documentation/design milestones; the product runtime, trained model, validated multilingual corpus, and external-AI knowledge transfer are not yet evidenced.
 
 ## 13. Stage 001 acceptance checklist
 
@@ -349,7 +349,7 @@ A one-time, non-numbered alignment review was completed on 2026-11-28 to reconci
 - Machine-readable mapping: docs/roadmap/2000_stage_alignment.json
 - Review scope: all seven legacy stages and their governing artifacts.
 - Outcome: the former roadmap is superseded by the 2,000-stage workstream plan; the seven original commits remain valid historical foundation evidence; capability gaps are assigned to explicit follow-up work.
-- Accounting: this alignment review is not numbered and does not increment the product-stage counter. Stage 008 remains the next numbered stage.
+- Accounting: this alignment review is not numbered and did not increment the product-stage counter. Stage 008 was subsequently completed as the security/privacy design milestone; Stage 009 is recorded below.
 - Implementation truth: no runtime, trained model, large-scale corpus, or successful external-AI knowledge transfer is claimed by this alignment update.
 
 ## 20. Stage 008 acceptance record
@@ -375,3 +375,25 @@ A one-time, non-numbered alignment review was completed on 2026-11-28 to reconci
 - Scope limitation: no authentication provider, production database, RLS policy, encryption deployment, secrets manager, rate limiter, monitoring system, deletion worker, backup process, or runtime security test was implemented or deployed. No Supabase project was modified.
 - Next numbered stage: 009 (NOT STARTED).
 
+
+
+## 21. Stage 009 acceptance record
+
+- [x] Preserve the original requirement and test IDs without renumbering them.
+- [x] Define language/variety/script identity, sense-aware cross-lingual mapping, morphology, constructions, and coverage profiles.
+- [x] Define stable concept identifiers, typed semantic relations, assertion provenance, and conflict handling.
+- [x] Define model versioning, training-data lineage, leakage prevention, evaluation gates, rollback, and learner-data exclusion.
+- [x] Define versioned AI-to-AI knowledge exchange, package metadata, integrity, authorization, privacy, adapters, and recipient-side acceptance.
+- [x] Add 20 expanded acceptance scenarios with stable IDs.
+- [x] Verify 40 new requirement IDs are unique and all test references resolve.
+- [x] Verify the extension makes no claim of an existing runtime, trained model, multilingual corpus, or successful external-AI integration.
+- [x] Link the extension from this charter and README.
+- [x] Commit the extension and fetch it back from GitHub for read-back verification.
+
+**Stage 009 result:** COMPLETE — expanded requirements and acceptance scenarios committed and structurally verified.
+
+- Expanded requirements: `docs/requirements/EXPANDED_LANGUAGE_AND_AI_INTEROPERABILITY_REQUIREMENTS.md`
+- Commit: `1c006b659eb615053b57835d64c201c007297585`
+- Scope limitation: requirements/design only; no runtime, ontology database, corpus, model registry, training pipeline, package exchange service, or external-AI adapter was implemented.
+
+**Next numbered stage:** 010 (NOT STARTED).
