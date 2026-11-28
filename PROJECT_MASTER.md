@@ -170,9 +170,10 @@ The following baseline decisions are adopted for planning and may be superseded 
 | 004 | Repository baseline audit and development-foundation inventory | COMPLETE | Recursive tree, branch/repo metadata, README, missing runtime/tooling inventory, JSON baseline, and read-back verified |
 | 005 | Technology selection criteria and decision framework | COMPLETE | Weighted 100-point rubric, mandatory gates, nine decision areas, AI-specific evidence protocol, JSON validation, and GitHub read-back verified |
 | 006 | Logical lexical data model and storage design | COMPLETE | Vendor-neutral model with 18 entities, sense-level content, provenance/licensing, import lifecycle, typed relations, invariants, JSON validation, and GitHub read-back verified |
+| 007 | API and inter-module contract design | COMPLETE | Versioned public routes, internal module boundaries, typed outcomes/errors, OpenAPI 3.1 specification, 33 local reference checks, README links, and GitHub read-back verified |
 
-**Verified completed stages:** 6 / 1,000  
-**Current stage:** 007 (NOT STARTED)
+**Verified completed stages:** 7 / 1,000  
+**Current stage:** 008 (NOT STARTED)
 
 ## 13. Stage 001 acceptance checklist
 
@@ -298,3 +299,25 @@ Stage 001 is **COMPLETE**: the file was committed to `main`, fetched back from G
 **Contract verification commit:** `7495ed215d043ba7508f76d84adfe07417e7c193`
 
 **Scope limitation:** This is a logical design, not a deployed database schema. No DBMS was selected, no migrations were executed, no production records were imported, and no query performance benchmark was run.
+
+
+## 19. Stage 007 acceptance record
+
+- [x] Define the public API surface and versioning policy.
+- [x] Specify lexical search, entry retrieval, and contextual interpretation contracts.
+- [x] Define typed uncertainty outcomes and stable error codes.
+- [x] Define internal module contracts across API, orchestrator, lexical service, AI engine, model gateway, and validator.
+- [x] Define request IDs, deadlines, bounded retries, rate limiting, and privacy-safe logging expectations.
+- [x] Define authentication and authorization boundaries without prematurely exposing learner endpoints.
+- [x] Create an OpenAPI 3.1 machine-readable contract with reusable schemas and examples.
+- [x] Validate all 33 local schema references, route coverage, typed response payloads, and required contract invariants.
+- [x] Commit artifacts and README links, then fetch them back from GitHub.
+- [x] Update this ledger only after read-back verification.
+
+**Stage 007 result:** COMPLETE — API and inter-module contract design structurally verified.  
+**Contract specification:** `docs/api/API_AND_INTERMODULE_CONTRACTS.md`  
+**OpenAPI document:** `docs/api/openapi-v1.json`  
+**Contract verification commit:** `96c6400632c731c689b0a25a164490aef32ec520`  
+**OpenAPI verification commit:** `49971c4b0a00ea19ee4c761f467c0f57c7aff472`
+
+**Scope limitation:** No API server, executable endpoint, authentication integration, contract-test runner, or runtime behavior was implemented or tested in this stage. The OpenAPI server URL is a placeholder and must be replaced during deployment.
