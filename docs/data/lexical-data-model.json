@@ -1,0 +1,361 @@
+{
+  "schema_version": "1.0.0",
+  "project": "AI Learner Dictionary",
+  "stage": 6,
+  "status": "logical_model_verified_not_deployed",
+  "database_vendor": null,
+  "physical_schema_deployed": false,
+  "identifiers": {
+    "strategy": "stable opaque IDs; do not derive from display text",
+    "language_tags": "BCP47-compatible convention"
+  },
+  "entities": [
+    {
+      "name": "lexical_entry",
+      "primary_key": "entry_id",
+      "required": [
+        "entry_id",
+        "language_tag",
+        "lemma",
+        "normalized_key",
+        "entry_type",
+        "lifecycle_state"
+      ],
+      "unique": [
+        "language_tag+normalized_key+homograph_key"
+      ],
+      "notes": "Canonical lemma/headword; homographs remain distinguishable."
+    },
+    {
+      "name": "lexical_sense",
+      "primary_key": "sense_id",
+      "foreign_keys": [
+        "entry_id -> lexical_entry.entry_id"
+      ],
+      "required": [
+        "sense_id",
+        "entry_id",
+        "sense_order",
+        "status"
+      ],
+      "unique": [
+        "entry_id+sense_order"
+      ],
+      "notes": "Exactly one owning entry; distinct meaning."
+    },
+    {
+      "name": "lexical_expression",
+      "primary_key": "expression_id",
+      "required": [
+        "expression_id",
+        "language_tag",
+        "canonical_form",
+        "expression_type",
+        "status"
+      ]
+    },
+    {
+      "name": "expression_sense",
+      "primary_key": "expression_sense_id",
+      "foreign_keys": [
+        "expression_id -> lexical_expression.expression_id"
+      ],
+      "required": [
+        "expression_sense_id",
+        "expression_id",
+        "sense_order",
+        "status"
+      ]
+    },
+    {
+      "name": "definition",
+      "primary_key": "definition_id",
+      "owner_one_of": [
+        "sense_id",
+        "expression_sense_id"
+      ],
+      "required": [
+        "definition_id",
+        "language_tag",
+        "text",
+        "content_origin",
+        "review_state"
+      ]
+    },
+    {
+      "name": "translation_equivalent",
+      "primary_key": "translation_id",
+      "owner_one_of": [
+        "sense_id",
+        "expression_sense_id"
+      ],
+      "required": [
+        "translation_id",
+        "target_language",
+        "text",
+        "content_origin",
+        "review_state"
+      ]
+    },
+    {
+      "name": "example",
+      "primary_key": "example_id",
+      "owner_one_of": [
+        "sense_id",
+        "expression_sense_id"
+      ],
+      "required": [
+        "example_id",
+        "text",
+        "content_origin",
+        "review_state"
+      ]
+    },
+    {
+      "name": "pronunciation",
+      "primary_key": "pronunciation_id",
+      "owner_one_of": [
+        "entry_id",
+        "expression_id"
+      ],
+      "required": [
+        "pronunciation_id",
+        "language_tag",
+        "representation_type",
+        "value",
+        "variety"
+      ]
+    },
+    {
+      "name": "grammatical_category",
+      "primary_key": "category_id",
+      "required": [
+        "category_id",
+        "scheme",
+        "code"
+      ]
+    },
+    {
+      "name": "inflection_form",
+      "primary_key": "form_id",
+      "foreign_keys": [
+        "entry_id -> lexical_entry.entry_id"
+      ],
+      "required": [
+        "form_id",
+        "entry_id",
+        "surface_form",
+        "grammatical_features"
+      ]
+    },
+    {
+      "name": "usage_label",
+      "primary_key": "label_id",
+      "owner_one_of": [
+        "sense_id",
+        "expression_sense_id"
+      ],
+      "required": [
+        "label_id",
+        "scheme",
+        "value"
+      ]
+    },
+    {
+      "name": "lexical_relation",
+      "primary_key": "relation_id",
+      "required": [
+        "relation_id",
+        "source_node_type",
+        "source_node_id",
+        "relation_type",
+        "target_node_type",
+        "target_node_id",
+        "directionality",
+        "status"
+      ],
+      "notes": "Typed references must be validated against allowed target types."
+    },
+    {
+      "name": "source",
+      "primary_key": "source_id",
+      "required": [
+        "source_id",
+        "name",
+        "source_type"
+      ]
+    },
+    {
+      "name": "dataset_release",
+      "primary_key": "release_id",
+      "foreign_keys": [
+        "source_id -> source.source_id"
+      ],
+      "required": [
+        "release_id",
+        "source_id",
+        "version_or_release_label"
+      ]
+    },
+    {
+      "name": "license_record",
+      "primary_key": "license_id",
+      "required": [
+        "license_id",
+        "license_name_or_identifier",
+        "permitted_use",
+        "review_state"
+      ]
+    },
+    {
+      "name": "content_provenance",
+      "primary_key": "provenance_id",
+      "foreign_keys": [
+        "source_id -> source.source_id",
+        "release_id -> dataset_release.release_id",
+        "license_id -> license_record.license_id"
+      ],
+      "required": [
+        "provenance_id",
+        "content_node_type",
+        "content_node_id",
+        "content_origin",
+        "review_state"
+      ],
+      "notes": "Sourced assertions require source/release/license; generated assertions must not fabricate source."
+    },
+    {
+      "name": "import_batch",
+      "primary_key": "batch_id",
+      "foreign_keys": [
+        "release_id -> dataset_release.release_id"
+      ],
+      "required": [
+        "batch_id",
+        "release_id",
+        "tool_version",
+        "status",
+        "validation_summary"
+      ]
+    },
+    {
+      "name": "editorial_revision",
+      "primary_key": "revision_id",
+      "required": [
+        "revision_id",
+        "entity_type",
+        "entity_id",
+        "revision_number",
+        "actor_type",
+        "changed_at",
+        "rationale",
+        "review_state"
+      ]
+    }
+  ],
+  "enums": {
+    "content_origin": [
+      "sourced",
+      "human_authored",
+      "human_reviewed",
+      "ai_generated"
+    ],
+    "review_state": [
+      "unreviewed",
+      "in_review",
+      "approved",
+      "rejected",
+      "quarantined"
+    ],
+    "lifecycle_state": [
+      "draft",
+      "published",
+      "withdrawn",
+      "archived"
+    ],
+    "import_status": [
+      "staged",
+      "validating",
+      "accepted",
+      "partially_accepted",
+      "rejected",
+      "quarantined"
+    ],
+    "expression_type": [
+      "idiom",
+      "phrasal_verb",
+      "collocation",
+      "proverb",
+      "other_multiword_expression"
+    ],
+    "relation_directionality": [
+      "directed",
+      "symmetric"
+    ]
+  },
+  "invariants": [
+    "Each lexical_sense belongs to exactly one lexical_entry.",
+    "Each expression_sense belongs to exactly one lexical_expression.",
+    "Definition, translation, and example have exactly one valid sense owner.",
+    "Sourced content has a provenance record and license review decision before publication.",
+    "AI-generated content is never attributed to an invented external source.",
+    "Translation equivalents are sense-specific.",
+    "Every relation target resolves to a valid typed lexical node or explicit tombstone.",
+    "Stable identifiers do not depend on lemma spelling or sense order.",
+    "Corrections create auditable editorial revisions.",
+    "Learner state, model inference, evaluation truth, and operations data remain separate domains.",
+    "Search indexes and embeddings are rebuildable derived data, not canonical truth.",
+    "Unknown pronunciation or etymology remains absent rather than fabricated."
+  ],
+  "import_lifecycle": [
+    "register_source_release",
+    "review_license",
+    "stage_batch",
+    "validate_shape_language_ids_and_duplicates",
+    "validate_provenance_and_relations",
+    "quarantine_conflicts_or_unknown_rights",
+    "publish_accepted_records_transactionally",
+    "write_import_report_and_revision_history"
+  ],
+  "deferred_physical_decisions": [
+    "database_vendor",
+    "sql_dialect",
+    "table_mapping_strategy",
+    "index_types_and_collation",
+    "vector_store",
+    "object_storage",
+    "partitioning_and_sharding",
+    "caching"
+  ],
+  "requirement_traceability": [
+    "DATA-001",
+    "DATA-002",
+    "DATA-003",
+    "DATA-004",
+    "DATA-005",
+    "DATA-006",
+    "DATA-007",
+    "DATA-008",
+    "FR-004",
+    "FR-005",
+    "FR-006",
+    "FR-007",
+    "FR-008",
+    "FR-009",
+    "FR-010",
+    "FR-011",
+    "FR-012",
+    "AI-002",
+    "AI-006",
+    "AI-017"
+  ],
+  "verification": {
+    "entity_names_unique": true,
+    "primary_keys_defined": true,
+    "foreign_key_targets_declared": true,
+    "ownership_exclusive": true,
+    "provenance_and_license_gates_present": true,
+    "learner_inference_evaluation_domains_separated": true,
+    "database_vendor_unselected": true
+  }
+}
