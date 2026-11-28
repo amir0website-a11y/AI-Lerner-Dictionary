@@ -252,8 +252,10 @@ No vendor, identity provider, database, key manager, model provider, or legal ju
 - [x] Define AI-to-AI transfer allowlists, package integrity, recipient authorization, and validation.
 - [x] Record conditional Supabase-specific guardrails without modifying an unrelated project.
 - [x] Map controls to existing requirement IDs.
-- [ ] Validate machine-readable threat model and all threat-to-control references.
-- [ ] Commit artifacts and updated project status to GitHub.
-- [ ] Fetch committed files back and verify all acceptance evidence.
+- [x] Validate machine-readable threat model and all threat-to-control references.
+- [x] Commit artifacts and updated project status to GitHub.
+- [x] Fetch committed files back and verify all acceptance evidence.
+
+**Stage 008 result:** COMPLETE — both security artifacts, README, and project ledger were committed to `main`, fetched back, and checked for consistency.
 
 **Scope limitation:** passing this stage validates the security design artifacts only. It does not demonstrate that authentication, RLS, encryption, monitoring, deletion, backups, or any production security control has been deployed.
